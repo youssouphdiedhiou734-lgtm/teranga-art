@@ -35,13 +35,32 @@ _Dernière mise à jour : 15 déc. 2026_
 - Tests du parcours complet (15/12) : redirection vers la connexion depuis le panier ✔ ; mauvais mot de passe → message ✔ ; inscription : mots de passe différents → erreur, champs conservés ✔ ; connexion → retour à la commande, champs pré-remplis ✔ ; adresse manquante → erreur ✔ ; commande **TA-261215-1001** : 2 × 32 000 + 2 500 = **66 500 FCFA** ✔, panier vidé ✔, stock 4 → 2 ✔ ; paiement simulé échec → « Échec », reste en attente ✔ ; réussite → « Confirmée » + « Payé » ✔ ; historique et profil ✔ ; déconnexion ✔ ; page commande inaccessible déconnecté ✔ ; mobile sans débordement ✔
 - Tests de sécurité (15/12) : visiteur anonyme lit 0 commande ✔ ; commande sans connexion refusée ✔ ; quantité > stock refusée ✔ ; client qui tente de devenir admin reste `customer` ✔ ; paiement de la commande d'autrui refusé ✔
 - Supabase Auth configuré par le propriétaire : « Confirm email » désactivé, Site URL `https://teranga-art.vercel.app`, Redirect URLs (Vercel + localhost). Retest : inscription réelle par le formulaire → connecté directement, profil `customer` créé par le trigger ✔ ; compte d'essai supprimé ensuite (15/12)
+- Premier compte administrateur : compte du propriétaire promu `admin` par SQL (15/12)
+- **Administration** `/admin` (15/12), protégée par `requireRole` (layout + chaque page + chaque action) et par RLS :
+  - Tableau de bord réel (`admin_stats`) : CA hors annulations, commandes, clients, produits, stock faible, messages de contact
+  - Produits : liste/recherche/filtres/pagination, création, modification, publication, suppression, photos (envoi vers Supabase Storage ≤ 4 Mo JPEG/PNG/WebP, ou adresse Unsplash), photo principale
+  - Catégories : arborescence, création/modification/suppression (produits conservés)
+  - Commandes (admin) : filtre par statut, recherche, détail, changement de statut ; annulation → remise en stock
+  - Utilisateurs (admin) : changement de rôle (impossible de se retirer soi-même le rôle admin), **création de compte éditeur** (CR4-I1, clé service côté serveur uniquement)
+  - Pages CMS (CR4-I3) + page publique `/p/[slug]` (rendu texte sûr, aucun HTML interprété)
+  - Apparence : 3 thèmes avec aperçu réel (CR4-I2) · Extensions : installer/activer/désactiver/désinstaller (CR4-I4) · Réglages : bandeau, livraison, coordonnées
+- Tests de l'administration (15/12, localhost) :
+  - Admin : produit vide → 3 erreurs ✔ ; prix barré < prix → refusé ✔ ; création → redirection + message ✔ ; photo par adresse ✔ ; envoi d'un vrai fichier PNG vers Storage ✔ ; photo principale ✔ ; suppression de photo ✔ ; référence en double → « déjà utilisée » ✔ ; stock modifié ✔ ; page produit publique OK, puis 404 après dépublication ✔ ; suppression → produit, images et fichier Storage supprimés (vérifié en SQL) ✔
+  - Catégorie : création sous « Vêtements et mode », modification, suppression ✔
+  - Commande TA-261215-1001 : « En préparation » ✔ ; annulation → stock 2 → 4, ventes 2 → 0, statut verrouillé ✔
+  - Utilisateurs : mot de passe trop court refusé ✔ ; éditeur créé (rôle `editor`) ✔ ; changement de rôle vérifié en base ✔ ; sa propre ligne non modifiable ✔
+  - Page CMS : création, affichage public, lien dans le pied de page, `<script>` affiché en texte (pas d'injection) ✔
+  - Thème Terracotta appliqué à tout le site ✔ ; extension WhatsApp installée → bouton visible, désactivée, désinstallée ✔ ; réglages : WhatsApp invalide refusé, bandeau modifié visible sur le site ✔
+  - Éditeur : menu limité (tableau de bord, produits, catégories, pages) ✔ ; `/admin/commandes`, `/utilisateurs`, `/apparence`, `/reglages` → `/?acces=refuse` ✔ ; suppression d'une page ✔
+  - RLS testée en appel direct avec la session éditeur : thème non modifiable, 0 commande lisible, auto-promotion admin impossible, extensions non modifiables ✔
+  - Mobile 375 px : menu tiroir, fermeture à la navigation, aucun débordement ✔
+  - Données remises en état après les tests (thème Forêt, bandeau d'origine, compte client de test redevenu `customer`)
+- Comptes de test (identifiants uniquement dans `.env.local`, jamais dans le dépôt) : client `client.test.teranga@example.com`, éditeur `editeur.test.teranga@example.com`
 
 ## 🟨 En cours
-- Pages de contenu : À propos, Contact, FAQ, livraison, CGV, mentions légales, confidentialité, plan du site, `/p/[slug]` (encore 404)
+- Pages de contenu : À propos, Contact, FAQ, livraison, CGV, mentions légales, confidentialité, plan du site (encore 404)
 
 ## ⬜ À faire
-- Premier compte administrateur (après inscription du propriétaire)
-- Administration complète (17/12)
 - Tests, sécurité, docs restantes, déploiement final (18/12)
 
 ## ⛔ Bloqué

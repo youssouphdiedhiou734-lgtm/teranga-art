@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Rendu dynamique classique : l'authentification Supabase repose sur les cookies.
   cacheComponents: false,
+  // Envoi des photos produits par Server Action (limite par défaut : 1 Mo).
+  experimental: { serverActions: { bodySizeLimit: "5mb" } },
   turbopack: {
     rules: {
       "*.css": {
