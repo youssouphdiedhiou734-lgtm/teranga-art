@@ -16,19 +16,25 @@ _Dernière mise à jour : 15 déc. 2026_
 - Panier côté client (localStorage) + notification d'ajout ; extensions newsletter / WhatsApp / cookies / compte à rebours (15/12)
 - `npm run build` ✔ (sans Supabase connecté)
 
+- Projet Supabase `teranga-art` créé (gratuit, eu-west-1, réf. kjmdbovrthrzjipjlvvc) ; migrations 0001–0003 appliquées ; vérifié : 22 catégories, 27 produits, 34 images, 4 extensions, 4 réglages (15/12)
+- Analyse de sécurité Supabase traitée (révocations, cf. 0003_hardening) (15/12)
+- Accueil testé en local avec les vraies données : 41 images chargées, sections complètes (15/12)
+- Projet Vercel `teranga-art` créé, relié à GitHub, variables d'environnement configurées, production publique / prévisualisations protégées, Node 24, fonctions en dub1 (15/12)
+
+- **Site en ligne : https://teranga-art.vercel.app** — HTTP 200, HTTPS, données Supabase affichées (vérifié sans compte Vercel) (15/12)
+
 ## 🟨 En cours
-- Connexion des connecteurs Supabase et Vercel (en cours de connexion côté application)
+- Pages boutique / catégorie / produit / contenu (les liens du menu y mènent déjà mais renvoient 404 pour l'instant)
 
 ## ⬜ À faire
-- Appliquer les migrations sur Supabase, configurer `.env.local`, tester l'accueil avec les vraies données
-- Premier déploiement Vercel
+- Coller `SUPABASE_SERVICE_ROLE_KEY` (action du propriétaire) — nécessaire pour « créer un compte éditeur » depuis l'admin
 - Boutique / catégorie / recherche / filtres / fiche produit (16/12)
 - Auth, panier, commande, livraison, paiement simulé, espace client (16/12)
 - Administration complète (17/12)
 - Tests, sécurité, docs restantes, déploiement final (18/12)
 
 ## ⛔ Bloqué
-- Accès à Supabase et Vercel : connecteurs encore « pending » dans cette session
+- (rien)
 
 ## 🔍 À vérifier
 - Format de l'examen : projet préparé autorisé ou réalisation sur place ?
@@ -41,4 +47,6 @@ _Dernière mise à jour : 15 déc. 2026_
 | 15/12 | Option A (Next.js + Supabase + Vercel) | Stack demandée ; l'utilisateur a fourni le dépôt et demandé Supabase/Vercel |
 | 15/12 | `cacheComponents: false` (Next 16) | Rendu dynamique classique, plus fiable avec l'authentification par cookies |
 | 15/12 | Commande via fonction SQL `place_order` (security definer) | Prix et stock vérifiés côté serveur, atomicité |
+| 15/12 | Nouveau projet Supabase dédié plutôt que réactiver l'ancien (en pause) | Ne pas toucher aux données existantes ; coût 0 $ |
+| 15/12 | Protection Vercel limitée aux prévisualisations | La production doit être publique (CR3-I3) |
 | 15/12 | Ajout des tables `newsletter_subscribers`, `contact_messages`, `extensions` | Aucun bouton sans fonction ; support de CR4-I4 |
