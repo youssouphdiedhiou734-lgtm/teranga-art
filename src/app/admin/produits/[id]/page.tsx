@@ -40,7 +40,14 @@ export default async function EditProductPage({ params, searchParams }: PageProp
           ) : undefined
         }
       />
-      {sp.cree && <Notice>Produit créé. Ajoutez maintenant ses photos.</Notice>}
+      {sp.cree && (
+        <Notice>
+          {Number(sp.photos) > 0
+            ? `Produit créé avec ${sp.photos} photo${Number(sp.photos) > 1 ? "s" : ""}.`
+            : "Produit créé, sans photo : ajoutez-en ci-contre (la boutique affiche sinon une image neutre)."}
+        </Notice>
+      )}
+      {sp.echecs && <Notice tone="error">{sp.echecs} photo(s) n&apos;ont pas pu être envoyées : ajoutez-les à nouveau ci-contre.</Notice>}
       {sp.erreur && <Notice tone="error">Suppression impossible.</Notice>}
 
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">

@@ -15,7 +15,7 @@ Légende : ✅ réussi · ❌ échec · ⚠ limite connue.
 | Qualité du code (TypeScript, ESLint, build) | 3 | ✅ 3/3 |
 | Catalogue et navigation | 14 | ✅ 14/14 |
 | Panier, compte et commande | 15 | ✅ 15/15 |
-| Administration (admin) | 24 | ✅ 24/24 |
+| Administration (admin) | 32 | ✅ 32/32 |
 | Rôle éditeur | 7 | ✅ 7/7 |
 | Pages de contenu et liens | 7 | ✅ 7/7 |
 | Sécurité (RLS, accès, en-têtes) | 19 | ✅ 19/19 |
@@ -86,6 +86,14 @@ Légende : ✅ réussi · ❌ échec · ⚠ limite connue.
 | P10 | Page publique du nouveau produit | 200, prix 15 000, photo du stockage | ✅ |
 | P11 | « Dépublier » | page publique en 404 | ✅ |
 | P12 | Suppression du produit | produit, lignes d'images **et fichier stocké** supprimés (vérifié en SQL : 0/0/0) | ✅ |
+| P13 | Nouveau produit : choix de 3 fichiers dont une photo de 4,4 Mo et un GIF (avant correction) | GIF refusé ; **anomalie** : la photo de 4,4 Mo refusée avant réduction (corrigée, voir §11) | ✅ |
+| P14 | Nouveau produit : photo JPEG 3000×2400 de 4,5 Mo + PNG | réduites à 750 Ko et 4 Ko (WebP), aperçus, bouton « Créer le produit avec 2 photos » | ✅ |
+| P15 | Envoi avec nom seul | « Vérifiez les champs signalés », nom et 2 photos conservés | ✅ |
+| P16 | Création complète avec 2 photos | redirection, « Produit créé avec 2 photos » ; 2 fichiers WebP dans Storage, positions 0 et 1, texte alternatif saisi (SQL) | ✅ |
+| P17 | Page publique (375 px) | photo principale puis miniatures dans l'ordre | ✅ |
+| P18 | Bouton ✕ sur la 1ʳᵉ photo (375 px) | photo retirée, la suivante devient « Principale », bouton « 2 photos » | ✅ |
+| P19 | Page Modifier : photo de 4,5 Mo | « Prête : 778 Ko après réduction », « Image ajoutée », champ vidé | ✅ |
+| P20 | Suppression du produit de test | produit, images et fichiers Storage : 0/0/0 (SQL) | ✅ |
 | K1 | Catégorie « Sous-catégorie test » sous « Vêtements et mode » | créée, visible dans l'arborescence | ✅ |
 | K2 | Modification / suppression | parente correcte ; suppression avec message | ✅ |
 | O1 | Commandes : filtre « Expédiée » | « Aucune commande avec ce statut » | ✅ |
@@ -195,6 +203,8 @@ Données remises à leur état d'origine après les tests (thème Forêt, bandea
 | « ART » du logo invisible dans l'admin avec le thème Terracotta | Couleur fixée sur la barre latérale |
 | Mot de passe éditeur resté affiché après création | Formulaire vidé après succès |
 | Accord « référence déjà utilisé » | Corrigé en « utilisée » |
+| Photo de téléphone de plus de 4 Mo refusée avant même d'être réduite | Limite de 20 Mo au choix du fichier, 4 Mo contrôlés après réduction (et côté serveur) |
+| Mobile : bouton ✕ par-dessus l'étiquette « Principale » | Étiquette déplacée en bas de la vignette |
 
 ## 12. Limites connues
 

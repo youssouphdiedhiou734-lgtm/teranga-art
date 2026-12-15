@@ -38,7 +38,7 @@ _Dernière mise à jour : 15 déc. 2026_
 - Premier compte administrateur : compte du propriétaire promu `admin` par SQL (15/12)
 - **Administration** `/admin` (15/12), protégée par `requireRole` (layout + chaque page + chaque action) et par RLS :
   - Tableau de bord réel (`admin_stats`) : CA hors annulations, commandes, clients, produits, stock faible, messages de contact
-  - Produits : liste/recherche/filtres/pagination, création, modification, publication, suppression, photos (envoi vers Supabase Storage ≤ 4 Mo JPEG/PNG/WebP, ou adresse Unsplash), photo principale
+  - Produits : liste/recherche/filtres/pagination, création, modification, publication, suppression, photos dès la création du produit (jusqu'à 6, aperçu, réduction automatique en WebP dans le navigateur, puis Supabase Storage ; ou adresse Unsplash), ajout ultérieur sur la page Modifier, photo principale
   - Catégories : arborescence, création/modification/suppression (produits conservés)
   - Commandes (admin) : filtre par statut, recherche, détail, changement de statut ; annulation → remise en stock
   - Utilisateurs (admin) : changement de rôle (impossible de se retirer soi-même le rôle admin), **création de compte éditeur** (CR4-I1, clé service côté serveur uniquement)
@@ -66,6 +66,7 @@ _Dernière mise à jour : 15 déc. 2026_
 
 ## ⬜ À faire
 - Répétition chronométrée de la démonstration (EXAM_PREPARATION partie 2) et liste de contrôle de la veille (18/12)
+- (fait) Photos dans « Nouveau produit » (15/12) : sélection multiple avec aperçus, réduction automatique (photo de 4,5 Mo → 750 Ko), contrôles format/poids côté navigateur et serveur ; testé en local, bureau et 375 px (TEST_REPORT P13–P20). Compte admin temporaire de test créé puis supprimé
 - (fait) Localisation de la boutique passée de Dakar à **Ziguinchor** (15/12) : textes du site, ville par défaut de la commande, thème « Nuit de Ziguinchor », réglages en base (bandeau, adresse de retrait, adresse de contact) et seed
 - (fait) Nettoyage avant l’examen (15/12) : commande TA-261215-1001 (annulée, stock déjà rendu) et les 2 comptes de test supprimés. Base vérifiée : 1 compte (admin), 0 commande, 0 message, 27 produits, thème Forêt. Le prochain numéro de commande sera TA-…-1002 (séquence non réinitialisée)
 

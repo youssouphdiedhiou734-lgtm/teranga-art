@@ -85,10 +85,36 @@ export async function saveProduct(_prev: AdminState, formData: FormData): Promis
     const { error } = await supabase.from("products").update(row).eq("id", id);
     if (error) return dbError(error, "Produit");
   } else {
+    // Photos jointes à la création : tout est vérifié AVANT de créer le produit.
+    const files = formData.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0);
+    const link = String(formData.get("photo_url") ?? "").trim();
+    const alt = String(formData.get("alt") ?? "").trim().slice(0, 200) || d.name;
+    if (files.length > MAX_PHOTOS) return { ok: false, message: `${MAX_PHOTOS} photos maximum par produit.`, fields: { photos: `${MAX_PHOTOS} photos maximum` } };
+    for (const f of files) {
+      const problem = checkImageFile(f);
+      if (problem) return { ok: false, message: problem, fields: { photos: problem } };
+    }
+    const linkUrl = link ? cleanImageLink(link) : null;
+    if (link && !linkUrl) return { ok: false, message: "Adresse d'image refusée : utilisez une image Unsplash (images.unsplash.com).", fields: { photo_url: "Adresse non autorisée" } };
+
     const { data, error } = await supabase.from("products").insert(row).select("id").single();
     if (error) return dbError(error, "Produit");
+
+    let position = 0;
+    let failed = 0;
+    for (const f of files) {
+      const url = await storeImageFile(supabase, data.id, f);
+      if (!url) { failed++; continue; }
+      const { error: imgError } = await supabase.from("product_images").insert({ product_id: data.id, url, alt, position: position++ });
+      if (imgError) failed++;
+    }
+    if (linkUrl) {
+      const { error: imgError } = await supabase.from("product_images").insert({ product_id: data.id, url: linkUrl, alt, position: position++ });
+      if (imgError) failed++;
+    }
     revalidatePath("/admin/produits");
-    redirect(`/admin/produits/${data.id}?cree=1`);
+    revalidatePath("/", "layout");
+    redirect(`/admin/produits/${data.id}?cree=1&photos=${position}${failed ? `&echecs=${failed}` : ""}`);
   }
   revalidatePath("/admin/produits");
   revalidatePath("/", "layout");
@@ -121,6 +147,32 @@ export async function toggleProductPublished(formData: FormData) {
 
 const BUCKET = "products";
 const IMAGE_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+const MAX_PHOTOS = 6;
+
+/** Vérifie le type et le poids d'une image (le navigateur n'est jamais cru sur parole). */
+function checkImageFile(file: File): string | null {
+  if (!IMAGE_TYPES[file.type]) return `« ${file.name} » : format non accepté (JPEG, PNG ou WebP).`;
+  if (file.size > MAX_IMAGE_BYTES) return `« ${file.name} » : image trop lourde (4 Mo maximum).`;
+  return null;
+}
+
+/** Envoie une image dans Supabase Storage sous un nom aléatoire ; renvoie son adresse publique ou null. */
+async function storeImageFile(supabase: Awaited<ReturnType<typeof createClient>>, productId: string, file: File): Promise<string | null> {
+  const path = `${productId}/${randomUUID()}.${IMAGE_TYPES[file.type]}`;
+  const { error } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
+  if (error) {
+    console.error("upload", error.message);
+    return null;
+  }
+  return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+/** N'accepte que les images Unsplash ou le stockage Supabase ; renvoie l'adresse nettoyée ou null. */
+function cleanImageLink(link: string): string | null {
+  const ok = /^https:\/\/(images\.unsplash\.com\/photo-[\w-]+|[\w-]+\.supabase\.co\/storage\/v1\/object\/public\/)/.test(link);
+  return ok ? link.split("?")[0] : null;
+}
 
 async function removeStoredFiles(supabase: Awaited<ReturnType<typeof createClient>>, urls: string[]) {
   const marker = `/storage/v1/object/public/${BUCKET}/`;
@@ -139,20 +191,15 @@ export async function addProductImage(_prev: AdminState, formData: FormData): Pr
 
   let url: string;
   if (file instanceof File && file.size > 0) {
-    const ext = IMAGE_TYPES[file.type];
-    if (!ext) return { ok: false, message: "Format accepté : JPEG, PNG ou WebP.", fields: { file: "Format non accepté" } };
-    if (file.size > 4 * 1024 * 1024) return { ok: false, message: "Image trop lourde (4 Mo maximum).", fields: { file: "4 Mo maximum" } };
-    const path = `${productId.data}/${randomUUID()}.${ext}`;
-    const { error } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
-    if (error) {
-      console.error("upload", error.message);
-      return { ok: false, message: "Envoi de l'image impossible." };
-    }
-    url = supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    const problem = checkImageFile(file);
+    if (problem) return { ok: false, message: problem, fields: { file: problem } };
+    const stored = await storeImageFile(supabase, productId.data, file);
+    if (!stored) return { ok: false, message: "Envoi de l'image impossible." };
+    url = stored;
   } else if (link) {
-    const ok = /^https:\/\/(images\.unsplash\.com\/photo-[\w-]+|[\w-]+\.supabase\.co\/storage\/v1\/object\/public\/)/.test(link);
-    if (!ok) return { ok: false, message: "Adresse refusée : utilisez une image Unsplash (images.unsplash.com) ou envoyez un fichier.", fields: { url: "Adresse non autorisée" } };
-    url = link.split("?")[0];
+    const clean = cleanImageLink(link);
+    if (!clean) return { ok: false, message: "Adresse refusée : utilisez une image Unsplash (images.unsplash.com) ou envoyez un fichier.", fields: { url: "Adresse non autorisée" } };
+    url = clean;
   } else {
     return { ok: false, message: "Choisissez un fichier ou indiquez une adresse d'image." };
   }

@@ -10,7 +10,7 @@ export default async function NewProductPage() {
   const categories = await getCategories();
   return (
     <>
-      <AdminHeader title="Nouveau produit" description="Les photos s'ajoutent après la création." back={{ href: "/admin/produits", label: "Produits" }} />
+      <AdminHeader title="Nouveau produit" description="Renseignez le produit et ajoutez ses photos ; d'autres photos pourront être ajoutées ensuite." back={{ href: "/admin/produits", label: "Produits" }} />
       <Card className="max-w-3xl">
         <ProductForm categories={categories} />
       </Card>
