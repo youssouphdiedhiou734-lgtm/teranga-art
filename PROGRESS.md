@@ -28,17 +28,23 @@ _Dernière mise à jour : 15 déc. 2026_
 - **Fiche produit** `/produit/[slug]` : galerie avec miniatures, prix barré + économie, état du stock, quantité limitée au stock, ajout au panier, mention démo, livraison/paiement, produits similaires ; 404 personnalisée (15/12)
 - Tests navigateur (bureau 1024 px + mobile 375 px) : 27 produits / 3 pages ; « panier » → 2 ; promo → 5 ; 20 000–40 000 FCFA tri prix ↑ → 6 dans l'ordre ; tri prix ↓ ordonné ; stock → 25 ; recherche vide → message ; catégorie parente → 4 (sous-catégories incluses) ; ajout ×2 → panier = 2 ; galerie → photo 2 ; pas de défilement horizontal mobile ; `npm run build` ✔ (15/12)
 - Correctif CSS : classes `.btn`, `.field`… placées dans `@layer components` pour que les utilitaires Tailwind (`lg:hidden`…) puissent les surcharger (15/12)
+- **Panier** `/panier` : quantités, suppression, prix et stocks relus en base à l'ouverture (avertit si un prix change ou si un article est épuisé), jauge livraison offerte (15/12)
+- **Authentification** : `/connexion`, `/inscription`, `/mot-de-passe-oublie`, `/compte/mot-de-passe`, déconnexion, route `/auth/confirm` (liens e-mail) ; redirections internes uniquement (anti-redirection ouverte) ; messages sans énumération de comptes (15/12)
+- **Commande** `/commande` : coordonnées pré-remplies, domicile/retrait, Wave / Orange Money (simulation) / à la livraison ; validation Zod + fonction SQL `place_order` (prix et frais recalculés en base) (15/12)
+- **Suivi** `/commande/[numero]` : frise des 6 statuts, simulateur de paiement (réussite / échec), référence de paiement ; **Espace client** `/compte` : historique, profil modifiable (15/12)
+- Tests du parcours complet (15/12) : redirection vers la connexion depuis le panier ✔ ; mauvais mot de passe → message ✔ ; inscription : mots de passe différents → erreur, champs conservés ✔ ; connexion → retour à la commande, champs pré-remplis ✔ ; adresse manquante → erreur ✔ ; commande **TA-261215-1001** : 2 × 32 000 + 2 500 = **66 500 FCFA** ✔, panier vidé ✔, stock 4 → 2 ✔ ; paiement simulé échec → « Échec », reste en attente ✔ ; réussite → « Confirmée » + « Payé » ✔ ; historique et profil ✔ ; déconnexion ✔ ; page commande inaccessible déconnecté ✔ ; mobile sans débordement ✔
+- Tests de sécurité (15/12) : visiteur anonyme lit 0 commande ✔ ; commande sans connexion refusée ✔ ; quantité > stock refusée ✔ ; client qui tente de devenir admin reste `customer` ✔ ; paiement de la commande d'autrui refusé ✔
 
 ## 🟨 En cours
-- Panier, connexion / inscription, commande (les liens Panier, Compte, À propos, Contact, pages légales renvoient encore 404)
+- Pages de contenu : À propos, Contact, FAQ, livraison, CGV, mentions légales, confidentialité, plan du site, `/p/[slug]` (encore 404)
 
 ## ⬜ À faire
-- Auth, panier, commande, livraison, paiement simulé, espace client (16/12)
+- Premier compte administrateur (après inscription du propriétaire)
 - Administration complète (17/12)
 - Tests, sécurité, docs restantes, déploiement final (18/12)
 
 ## ⛔ Bloqué
-- (rien)
+- **Inscription de vrais clients** : Supabase exige la confirmation par e-mail, et son service d'e-mail intégré n'envoie qu'aux membres de l'équipe du projet → `email_address_invalid`. Action du propriétaire : désactiver « Confirm email » ou configurer un SMTP (cf. message du 15/12). Les tests ont utilisé un compte créé et confirmé via l'API d'administration.
 
 ## 🔍 À vérifier
 - Format de l'examen : projet préparé autorisé ou réalisation sur place ?

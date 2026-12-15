@@ -23,6 +23,8 @@ type CartContextValue = {
   update: (id: string, quantity: number) => void;
   remove: (id: string) => void;
   clear: () => void;
+  /** Remplace les lignes par leurs données fraîches (prix, stock) lues en base. */
+  sync: (fresh: Omit<CartItem, "quantity">[]) => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -70,6 +72,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const remove = useCallback((id: string) => setItems((prev) => prev.filter((i) => i.id !== id)), []);
   const clear = useCallback(() => setItems([]), []);
 
+  const sync = useCallback<CartContextValue["sync"]>((fresh) => {
+    setItems((prev) =>
+      prev.flatMap((i) => {
+        const f = fresh.find((p) => p.id === i.id);
+        if (!f || f.stock <= 0) return []; // retiré de la vente ou épuisé
+        return [{ ...i, ...f, quantity: Math.min(i.quantity, f.stock) }];
+      }),
+    );
+  }, []);
+
   const value = useMemo<CartContextValue>(
     () => ({
       items,
@@ -81,8 +93,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       update,
       remove,
       clear,
+      sync,
     }),
-    [items, ready, lastAdded, add, update, remove, clear],
+    [items, ready, lastAdded, add, update, remove, clear, sync],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
