@@ -3,20 +3,32 @@
 _Dernière mise à jour : 15 déc. 2026_
 
 ## ✅ Terminé
-- Lecture intégrale du sujet CPS et de la mission (15/12)
-- Vérification de l'environnement : Node v24.14.0, npm 11.9.0, Git 2.53, VS Code 1.111 (15/12)
-- Analyse de Diolkrea (WordPress + WooCommerce ; catégories à 3 niveaux ; filtre prix, tri, pagination 12/page, recherche ; fiche produit avec SKU, stock, galerie, produits liés) (15/12)
-- CPS_REQUIREMENTS.md, PROJECT_PLAN.md (15/12)
+- Lecture du sujet CPS et de la mission ; analyse de Diolkrea (15/12)
+- Environnement : Node v24.14.0, npm 11.9.0, Git 2.53, VS Code 1.111 (15/12)
+- CPS_REQUIREMENTS.md, PROJECT_PLAN.md, CLAUDE.md, .env.example (15/12)
+- Dépôt GitHub `youssouphdiedhiou734-lgtm/teranga-art` relié, 3 commits poussés (15/12)
+- Projet Next.js 16 + TypeScript + Tailwind v4 + Motion + Lucide + Supabase SSR + Zod (15/12)
+- Migrations SQL : 12 tables, RLS, `place_order` (prix recalculés serveur), `simulate_payment`, `admin_stats`, bucket images (15/12)
+  - **Testé** sur Postgres embarqué (PGlite) : 22 catégories, 27 produits, 34 images ; commande 2 × 35 000 + 2 500 de livraison = 72 500 ✔ ; paiement simulé → statut « confirmée » ✔ ; stock 5 → 3 ✔ ; refus si stock insuffisant ✔
+- Design system : palette officielle, 3 thèmes (Forêt, Terracotta, Nuit de Dakar), typos Cormorant Garamond + Manrope (15/12)
+- Layout boutique : bandeau d'annonce, header avec méga-menu, recherche, compte, panier animé, menu mobile, footer complet (15/12)
+- Page d'accueil : hero, catégories, incontournables, savoir-faire, nouveautés, promotions, engagement qualité, présentation, appel à l'action (15/12)
+- Panier côté client (localStorage) + notification d'ajout ; extensions newsletter / WhatsApp / cookies / compte à rebours (15/12)
+- `npm run build` ✔ (sans Supabase connecté)
 
 ## 🟨 En cours
-- Validation de l'architecture par l'utilisateur
+- Connexion des connecteurs Supabase et Vercel (en cours de connexion côté application)
 
 ## ⬜ À faire
-- Init projet Next.js, design system, schéma BDD, seed, accueil (15/12)
-- Voir PROJECT_PLAN.md §3
+- Appliquer les migrations sur Supabase, configurer `.env.local`, tester l'accueil avec les vraies données
+- Premier déploiement Vercel
+- Boutique / catégorie / recherche / filtres / fiche produit (16/12)
+- Auth, panier, commande, livraison, paiement simulé, espace client (16/12)
+- Administration complète (17/12)
+- Tests, sécurité, docs restantes, déploiement final (18/12)
 
 ## ⛔ Bloqué
-- (rien) — en attente de décision sur l'architecture
+- Accès à Supabase et Vercel : connecteurs encore « pending » dans cette session
 
 ## 🔍 À vérifier
 - Format de l'examen : projet préparé autorisé ou réalisation sur place ?
@@ -26,3 +38,7 @@ _Dernière mise à jour : 15 déc. 2026_
 | Date | Décision | Raison |
 |---|---|---|
 | 15/12 | Analyse faite le 15 au lieu du 14 → planning compressé | Démarrage tardif |
+| 15/12 | Option A (Next.js + Supabase + Vercel) | Stack demandée ; l'utilisateur a fourni le dépôt et demandé Supabase/Vercel |
+| 15/12 | `cacheComponents: false` (Next 16) | Rendu dynamique classique, plus fiable avec l'authentification par cookies |
+| 15/12 | Commande via fonction SQL `place_order` (security definer) | Prix et stock vérifiés côté serveur, atomicité |
+| 15/12 | Ajout des tables `newsletter_subscribers`, `contact_messages`, `extensions` | Aucun bouton sans fonction ; support de CR4-I4 |
