@@ -34,6 +34,7 @@ _Dernière mise à jour : 15 déc. 2026_
 - **Suivi** `/commande/[numero]` : frise des 6 statuts, simulateur de paiement (réussite / échec), référence de paiement ; **Espace client** `/compte` : historique, profil modifiable (15/12)
 - Tests du parcours complet (15/12) : redirection vers la connexion depuis le panier ✔ ; mauvais mot de passe → message ✔ ; inscription : mots de passe différents → erreur, champs conservés ✔ ; connexion → retour à la commande, champs pré-remplis ✔ ; adresse manquante → erreur ✔ ; commande **TA-261215-1001** : 2 × 32 000 + 2 500 = **66 500 FCFA** ✔, panier vidé ✔, stock 4 → 2 ✔ ; paiement simulé échec → « Échec », reste en attente ✔ ; réussite → « Confirmée » + « Payé » ✔ ; historique et profil ✔ ; déconnexion ✔ ; page commande inaccessible déconnecté ✔ ; mobile sans débordement ✔
 - Tests de sécurité (15/12) : visiteur anonyme lit 0 commande ✔ ; commande sans connexion refusée ✔ ; quantité > stock refusée ✔ ; client qui tente de devenir admin reste `customer` ✔ ; paiement de la commande d'autrui refusé ✔
+- Supabase Auth configuré par le propriétaire : « Confirm email » désactivé, Site URL `https://teranga-art.vercel.app`, Redirect URLs (Vercel + localhost). Retest : inscription réelle par le formulaire → connecté directement, profil `customer` créé par le trigger ✔ ; compte d'essai supprimé ensuite (15/12)
 
 ## 🟨 En cours
 - Pages de contenu : À propos, Contact, FAQ, livraison, CGV, mentions légales, confidentialité, plan du site, `/p/[slug]` (encore 404)
@@ -44,7 +45,7 @@ _Dernière mise à jour : 15 déc. 2026_
 - Tests, sécurité, docs restantes, déploiement final (18/12)
 
 ## ⛔ Bloqué
-- **Inscription de vrais clients** : Supabase exige la confirmation par e-mail, et son service d'e-mail intégré n'envoie qu'aux membres de l'équipe du projet → `email_address_invalid`. Action du propriétaire : désactiver « Confirm email » ou configurer un SMTP (cf. message du 15/12). Les tests ont utilisé un compte créé et confirmé via l'API d'administration.
+- (rien)
 
 ## 🔍 À vérifier
 - Format de l'examen : projet préparé autorisé ou réalisation sur place ?
