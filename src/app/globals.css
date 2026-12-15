@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────────── Thèmes (CR4-I2 : changeables depuis l'administration) ─────────────
+   Tous les thèmes utilisent exclusivement la palette officielle :
+   Vert forêt #173F32 · Terracotta #B96545 · Sable #D9C5A2 · Ivoire #F7F3EA · Or doux #B69A60 · Brun profond #382B23 */
+
+:root,
+[data-theme="foret"] {
+  --bg: #f7f3ea;
+  --surface: #fffdf8;
+  --surface-2: #efe6d4;
+  --ink: #382b23;
+  --ink-soft: #6b5a4c;
+  --primary: #173f32;
+  --primary-ink: #f7f3ea;
+  --accent: #b96545;
+  --accent-hover: #a5573a;
+  --accent-ink: #fffdf8;
+  --sand: #d9c5a2;
+  --gold: #b69a60;
+  --line: #e4d8c2;
+  --hero-overlay: rgba(23, 63, 50, 0.55);
+  --brand: #173f32;
+}
+
+[data-theme="terracotta"] {
+  --bg: #f7f3ea;
+  --surface: #fffdf8;
+  --surface-2: #f1e2d6;
+  --ink: #382b23;
+  --ink-soft: #6e5546;
+  --primary: #b96545;
+  --primary-ink: #fffdf8;
+  --accent: #173f32;
+  --accent-hover: #0f2e24;
+  --accent-ink: #f7f3ea;
+  --sand: #d9c5a2;
+  --gold: #b69a60;
+  --line: #e8d5c5;
+  --hero-overlay: rgba(56, 43, 35, 0.55);
+  --brand: #b96545;
+}
+
+[data-theme="nuit"] {
+  --bg: #11271f;
+  --surface: #173f32;
+  --surface-2: #1d4a3b;
+  --ink: #f7f3ea;
+  --ink-soft: #d9c5a2;
+  --primary: #0c1f18;
+  --primary-ink: #f7f3ea;
+  --accent: #b96545;
+  --accent-hover: #c97656;
+  --accent-ink: #fffdf8;
+  --sand: #d9c5a2;
+  --gold: #b69a60;
+  --line: #2a5a49;
+  --hero-overlay: rgba(12, 31, 24, 0.65);
+  --brand: #f7f3ea;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-sand: var(--sand);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display-face);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--sand);
+  color: #382b23;
+}
+
+.font-display {
+  font-family: var(--font-display-face), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* Sur-titres éditoriaux */
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-accent { background: var(--accent); color: var(--accent-ink); }
+.btn-accent:hover { background: var(--accent-hover); }
+.btn-primary { background: var(--primary); color: var(--primary-ink); }
+.btn-primary:hover { filter: brightness(1.15); }
+.btn-outline { border: 1px solid currentColor; }
+.btn-outline:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn-ghost-light { border: 1px solid rgba(247, 243, 234, 0.6); color: #f7f3ea; }
+.btn-ghost-light:hover { background: #f7f3ea; color: #173f32; }
+
+/* Champs de formulaire */
+.field {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--ink-soft);
+}
+
+/* Prose pour les pages de contenu */
+.prose-ta p { margin: 0 0 1.1em; line-height: 1.8; }
+.prose-ta h2 { font-family: var(--font-display-face), serif; font-size: 1.6rem; margin: 1.6em 0 0.6em; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

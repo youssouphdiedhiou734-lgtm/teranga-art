@@ -192,6 +192,22 @@ create table public.extensions (
   check (not is_active or is_installed)
 );
 
+create table public.newsletter_subscribers (
+  id          uuid primary key default gen_random_uuid(),
+  email       text not null unique check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' and length(email) <= 254),
+  created_at  timestamptz not null default now()
+);
+
+create table public.contact_messages (
+  id          uuid primary key default gen_random_uuid(),
+  name        text not null check (length(name) between 1 and 120),
+  email       text not null check (length(email) <= 254),
+  subject     text check (length(subject) <= 200),
+  message     text not null check (length(message) between 1 and 5000),
+  is_read     boolean not null default false,
+  created_at  timestamptz not null default now()
+);
+
 -- ───────────────────────── FONCTION DE COMMANDE ─────────────────────────
 -- p_items : [{"product_id": "...", "quantity": 2}, ...]
 -- Les prix sont relus en base ; le stock est vérifié et décrémenté atomiquement.
@@ -386,6 +402,17 @@ create policy "réglages: écriture admin"   on public.site_settings for all
 create policy "extensions: lecture publique" on public.extensions for select using (true);
 create policy "extensions: écriture admin"   on public.extensions for all
   using (public.is_admin()) with check (public.is_admin());
+
+-- newsletter / contact : dépôt public, lecture admin
+alter table public.newsletter_subscribers enable row level security;
+alter table public.contact_messages       enable row level security;
+create policy "newsletter: inscription publique" on public.newsletter_subscribers for insert
+  to anon, authenticated with check (true);
+create policy "newsletter: lecture admin" on public.newsletter_subscribers for select using (public.is_admin());
+create policy "contact: envoi public" on public.contact_messages for insert
+  to anon, authenticated with check (not is_read);
+create policy "contact: lecture admin" on public.contact_messages for select using (public.is_admin());
+create policy "contact: maj admin" on public.contact_messages for update using (public.is_admin());
 
 -- ───────────────────────── STOCKAGE DES IMAGES ─────────────────────────
 insert into storage.buckets (id, name, public) values ('products', 'products', true)
