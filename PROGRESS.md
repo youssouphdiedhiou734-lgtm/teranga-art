@@ -55,7 +55,7 @@ _Dernière mise à jour : 15 déc. 2026_
   - RLS testée en appel direct avec la session éditeur : thème non modifiable, 0 commande lisible, auto-promotion admin impossible, extensions non modifiables ✔
   - Mobile 375 px : menu tiroir, fermeture à la navigation, aucun débordement ✔
   - Données remises en état après les tests (thème Forêt, bandeau d'origine, compte client de test redevenu `customer`)
-- Comptes de test (identifiants uniquement dans `.env.local`, jamais dans le dépôt) : client `client.test.teranga@example.com`, éditeur `editeur.test.teranga@example.com`
+- Comptes de test (client et éditeur) utilisés pour les tests du 15/12 : **supprimés** le 15/12 avec leurs identifiants (`.env.local` nettoyé)
 - **Pages de contenu** (15/12) : À propos, Contact (formulaire réel → table `contact_messages`, visible au tableau de bord admin), FAQ (accordéons accessibles `<details>`), Livraison et retours, CGV, Mentions légales, Confidentialité, Plan du site (catégories et pages CMS lues en base). Frais de livraison et coordonnées lus dans les réglages, caractère pédagogique et paiements simulés signalés
 - Tests (15/12) : les 8 pages répondent 200 ✔ ; **53 liens internes** (en-tête, pied de page, plan du site, pages) testés, aucun en erreur ✔ ; contact : message trop court refusé, champs conservés ✔ ; envoi réel → enregistré en base (puis supprimé) ✔, formulaire vidé ✔ ; FAQ ouverture/fermeture ✔ ; mobile 375 px sans débordement ✔
 - **Documentation** (15/12) : README, ARCHITECTURE (besoins, schéma, motivations, outils, arborescence, équivalents WordPress), DATABASE_SCHEMA, SECURITY, TEST_REPORT (≈ 100 vérifications réelles), EXAM_PREPARATION (7 réponses théoriques, scénario de démo, plan de secours WordPress, liste de la veille) ; grille de conformité de CPS_REQUIREMENTS mise à jour (15/15 indicateurs vérifiés, 3 à faire valider)
@@ -66,7 +66,7 @@ _Dernière mise à jour : 15 déc. 2026_
 
 ## ⬜ À faire
 - Répétition chronométrée de la démonstration (EXAM_PREPARATION partie 2) et liste de contrôle de la veille (18/12)
-- Facultatif : supprimer la commande de test TA-261215-1001 et les comptes de test avant l'examen
+- (fait) Nettoyage avant l’examen (15/12) : commande TA-261215-1001 (annulée, stock déjà rendu) et les 2 comptes de test supprimés. Base vérifiée : 1 compte (admin), 0 commande, 0 message, 27 produits, thème Forêt. Le prochain numéro de commande sera TA-…-1002 (séquence non réinitialisée)
 
 ## ⛔ Bloqué
 - (rien)
