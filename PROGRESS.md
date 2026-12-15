@@ -22,13 +22,17 @@ _Dernière mise à jour : 15 déc. 2026_
 - Projet Vercel `teranga-art` créé, relié à GitHub, variables d'environnement configurées, production publique / prévisualisations protégées, Node 24, fonctions en dub1 (15/12)
 
 - **Site en ligne : https://teranga-art.vercel.app** — HTTP 200, HTTPS, données Supabase affichées (vérifié sans compte Vercel) (15/12)
+- `SUPABASE_SERVICE_ROLE_KEY` collée par le propriétaire (Vercel + `.env.local`) ; vérifiée sans affichage : accès admin Supabase OK (15/12)
+- **Boutique** `/boutique` : recherche, filtres (prix min/max, promotion, disponibilité), tri (nouveautés, prix ↑/↓, nom), pagination 12/page, filtres actifs retirables, tiroir de filtres sur mobile (15/12)
+- **Catégories** `/categorie/[slug]` : inclut les sous-catégories, puces de sous-catégories, fil d'Ariane ; 404 si inconnue (15/12)
+- **Fiche produit** `/produit/[slug]` : galerie avec miniatures, prix barré + économie, état du stock, quantité limitée au stock, ajout au panier, mention démo, livraison/paiement, produits similaires ; 404 personnalisée (15/12)
+- Tests navigateur (bureau 1024 px + mobile 375 px) : 27 produits / 3 pages ; « panier » → 2 ; promo → 5 ; 20 000–40 000 FCFA tri prix ↑ → 6 dans l'ordre ; tri prix ↓ ordonné ; stock → 25 ; recherche vide → message ; catégorie parente → 4 (sous-catégories incluses) ; ajout ×2 → panier = 2 ; galerie → photo 2 ; pas de défilement horizontal mobile ; `npm run build` ✔ (15/12)
+- Correctif CSS : classes `.btn`, `.field`… placées dans `@layer components` pour que les utilitaires Tailwind (`lg:hidden`…) puissent les surcharger (15/12)
 
 ## 🟨 En cours
-- Pages boutique / catégorie / produit / contenu (les liens du menu y mènent déjà mais renvoient 404 pour l'instant)
+- Panier, connexion / inscription, commande (les liens Panier, Compte, À propos, Contact, pages légales renvoient encore 404)
 
 ## ⬜ À faire
-- Coller `SUPABASE_SERVICE_ROLE_KEY` (action du propriétaire) — nécessaire pour « créer un compte éditeur » depuis l'admin
-- Boutique / catégorie / recherche / filtres / fiche produit (16/12)
 - Auth, panier, commande, livraison, paiement simulé, espace client (16/12)
 - Administration complète (17/12)
 - Tests, sécurité, docs restantes, déploiement final (18/12)
