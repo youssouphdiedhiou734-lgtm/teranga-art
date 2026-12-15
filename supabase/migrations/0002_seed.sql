@@ -4,9 +4,9 @@
 -- ───────── Réglages du site ─────────
 insert into public.site_settings (key, value) values
   ('theme',        '{"active": "foret"}'),
-  ('shipping',     '{"home_fee": 2500, "free_from": 75000, "pickup_address": "Atelier TERANGA ART, Médina, Dakar (adresse de démonstration)"}'),
-  ('announcement', '{"text": "Livraison offerte à Dakar dès 75 000 FCFA · Paiement Wave, Orange Money (simulation) ou à la livraison", "enabled": true}'),
-  ('contact',      '{"email": "contact@teranga-art.demo", "phone": "+221 00 000 00 00", "address": "Dakar, Sénégal", "whatsapp": "221000000000"}')
+  ('shipping',     '{"home_fee": 2500, "free_from": 75000, "pickup_address": "Atelier TERANGA ART, Ziguinchor (adresse de démonstration)"}'),
+  ('announcement', '{"text": "Livraison offerte à Ziguinchor dès 75 000 FCFA · Paiement Wave, Orange Money (simulation) ou à la livraison", "enabled": true}'),
+  ('contact',      '{"email": "contact@teranga-art.demo", "phone": "+221 00 000 00 00", "address": "Ziguinchor, Sénégal", "whatsapp": "221000000000"}')
 on conflict (key) do update set value = excluded.value;
 
 -- ───────── Extensions disponibles (CR4-I4) ─────────

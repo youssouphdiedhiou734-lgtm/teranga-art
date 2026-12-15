@@ -10,7 +10,7 @@ _Dernière mise à jour : 15 déc. 2026_
 - Projet Next.js 16 + TypeScript + Tailwind v4 + Motion + Lucide + Supabase SSR + Zod (15/12)
 - Migrations SQL : 12 tables, RLS, `place_order` (prix recalculés serveur), `simulate_payment`, `admin_stats`, bucket images (15/12)
   - **Testé** sur Postgres embarqué (PGlite) : 22 catégories, 27 produits, 34 images ; commande 2 × 35 000 + 2 500 de livraison = 72 500 ✔ ; paiement simulé → statut « confirmée » ✔ ; stock 5 → 3 ✔ ; refus si stock insuffisant ✔
-- Design system : palette officielle, 3 thèmes (Forêt, Terracotta, Nuit de Dakar), typos Cormorant Garamond + Manrope (15/12)
+- Design system : palette officielle, 3 thèmes (Forêt, Terracotta, Nuit de Ziguinchor), typos Cormorant Garamond + Manrope (15/12)
 - Layout boutique : bandeau d'annonce, header avec méga-menu, recherche, compte, panier animé, menu mobile, footer complet (15/12)
 - Page d'accueil : hero, catégories, incontournables, savoir-faire, nouveautés, promotions, engagement qualité, présentation, appel à l'action (15/12)
 - Panier côté client (localStorage) + notification d'ajout ; extensions newsletter / WhatsApp / cookies / compte à rebours (15/12)
@@ -66,6 +66,7 @@ _Dernière mise à jour : 15 déc. 2026_
 
 ## ⬜ À faire
 - Répétition chronométrée de la démonstration (EXAM_PREPARATION partie 2) et liste de contrôle de la veille (18/12)
+- (fait) Localisation de la boutique passée de Dakar à **Ziguinchor** (15/12) : textes du site, ville par défaut de la commande, thème « Nuit de Ziguinchor », réglages en base (bandeau, adresse de retrait, adresse de contact) et seed
 - (fait) Nettoyage avant l’examen (15/12) : commande TA-261215-1001 (annulée, stock déjà rendu) et les 2 comptes de test supprimés. Base vérifiée : 1 compte (admin), 0 commande, 0 message, 27 produits, thème Forêt. Le prochain numéro de commande sera TA-…-1002 (séquence non réinitialisée)
 
 ## ⛔ Bloqué

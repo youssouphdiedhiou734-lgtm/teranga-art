@@ -16,9 +16,9 @@ export type SiteSettings = {
 
 const DEFAULT_SETTINGS: SiteSettings = {
   theme: { active: "foret" },
-  shipping: { home_fee: 2500, free_from: 75000, pickup_address: "Dakar" },
+  shipping: { home_fee: 2500, free_from: 75000, pickup_address: "Ziguinchor" },
   announcement: { text: "", enabled: false },
-  contact: { email: "", phone: "", address: "Dakar, Sénégal", whatsapp: "" },
+  contact: { email: "", phone: "", address: "Ziguinchor, Sénégal", whatsapp: "" },
 };
 
 function sortImages<T extends Product>(p: T): T {

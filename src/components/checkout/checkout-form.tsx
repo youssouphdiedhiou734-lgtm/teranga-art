@@ -80,7 +80,7 @@ export function CheckoutForm({ profile, email, homeFee, freeFrom, pickupAddress 
             {delivery === "home" && (
               <Field label="Adresse" name="address" defaultValue={profile?.address ?? ""} autoComplete="street-address" placeholder="Quartier, rue, repère" required className="sm:col-span-2" error={errors.address} />
             )}
-            <Field label="Ville" name="city" defaultValue={profile?.city ?? "Dakar"} autoComplete="address-level2" required error={errors.city} />
+            <Field label="Ville" name="city" defaultValue={profile?.city ?? "Ziguinchor"} autoComplete="address-level2" required error={errors.city} />
           </div>
           <div className="mt-5">
             <label htmlFor="notes" className="label">Instructions (facultatif)</label>

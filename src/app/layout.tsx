@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s · TERANGA ART",
   },
   description:
-    "Boutique en ligne d'artisanat africain : mode en wax, maroquinerie, bijoux, décoration, objets d'art et produits naturels, sélectionnés à Dakar.",
+    "Boutique en ligne d'artisanat africain : mode en wax, maroquinerie, bijoux, décoration, objets d'art et produits naturels, sélectionnés à Ziguinchor.",
   applicationName: "TERANGA ART",
 };
 

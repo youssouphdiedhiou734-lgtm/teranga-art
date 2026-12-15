@@ -31,7 +31,7 @@ export function Footer({
         <div>
           <Logo light />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#d9c5a2]">
-            L&apos;artisanat africain à portée de main. Des pièces façonnées à la main, sélectionnées à Dakar.
+            L&apos;artisanat africain à portée de main. Des pièces façonnées à la main, sélectionnées à Ziguinchor.
           </p>
           <address className="mt-5 space-y-1 text-sm not-italic text-[#f7f3ea]/80">
             <p>{contact.address}</p>

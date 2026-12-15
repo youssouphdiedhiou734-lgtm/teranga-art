@@ -29,7 +29,7 @@ export default async function FaqPage() {
       title: "Livraison et retours",
       items: [
         { q: "Combien coûte la livraison ?", a: <>{formatPrice(shipping.home_fee)} à domicile, offerte dès {formatPrice(shipping.free_from)} d&apos;achats. Le retrait à l&apos;atelier est gratuit.</> },
-        { q: "Quels sont les délais ?", a: <>24 à 72 heures à Dakar et environs après confirmation. Détails sur la page <Link href="/livraison">Livraison et retours</Link>.</> },
+        { q: "Quels sont les délais ?", a: <>24 à 72 heures à Ziguinchor et environs après confirmation. Détails sur la page <Link href="/livraison">Livraison et retours</Link>.</> },
         { q: "Puis-je retourner un article ?", a: "Oui, sous 7 jours après réception, pour un article non utilisé et dans son état d'origine." },
       ],
     },

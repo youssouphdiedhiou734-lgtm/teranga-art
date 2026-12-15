@@ -32,7 +32,7 @@ export default async function HomePage() {
         <div className="mx-auto grid min-h-[calc(100svh-108px)] max-w-7xl items-center gap-10 px-5 py-20 lg:grid-cols-[1.25fr_0.75fr] lg:px-8">
           <div className="max-w-2xl text-[#f7f3ea]">
             <Reveal>
-              <p className="eyebrow !text-[#d9c5a2]">Maison d&apos;artisanat · Dakar, Sénégal</p>
+              <p className="eyebrow !text-[#d9c5a2]">Maison d&apos;artisanat · Ziguinchor, Sénégal</p>
             </Reveal>
             <Reveal delay={0.1}>
               <h1 className="font-display mt-5 text-[clamp(2.8rem,7vw,5.6rem)] font-medium leading-[0.98]">
@@ -189,7 +189,7 @@ export default async function HomePage() {
             { icon: HandHeart, t: "Fait main", d: "Chaque article est réalisé à la main, en petites séries. De légères variations font partie de son charme." },
             { icon: Leaf, t: "Matières naturelles", d: "Cuir, coton, fibres végétales, terre, bois et beurres végétaux." },
             { icon: Gem, t: "Sélection exigeante", d: "Finitions, solidité et confort sont vérifiés avant la mise en ligne." },
-            { icon: Truck, t: "Livraison ou retrait", d: "Livraison à domicile ou retrait sur place à Dakar, au choix lors de la commande." },
+            { icon: Truck, t: "Livraison ou retrait", d: "Livraison à domicile ou retrait sur place à Ziguinchor, au choix lors de la commande." },
           ].map(({ icon: Icon, t, d }, i) => (
             <Reveal key={t} delay={i * 0.07} className="bg-surface p-8">
               <Icon size={26} strokeWidth={1.4} className="text-gold" />
@@ -237,7 +237,7 @@ export default async function HomePage() {
             <div className="relative max-w-2xl">
               <h2 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.05]">Offrez une pièce qui raconte une histoire.</h2>
               <p className="mt-4 max-w-lg opacity-90">
-                Paiement Wave, Orange Money (simulation) ou à la livraison. Livraison offerte à Dakar dès 75 000 FCFA.
+                Paiement Wave, Orange Money (simulation) ou à la livraison. Livraison offerte à Ziguinchor dès 75 000 FCFA.
               </p>
               <Link href="/boutique" className="btn mt-8 bg-[#f7f3ea] text-[#173f32] hover:bg-white">
                 Découvrir la collection <ArrowRight size={16} />

@@ -14,7 +14,7 @@ export const THEMES = [
   },
   {
     id: "nuit",
-    name: "Nuit de Dakar",
+    name: "Nuit de Ziguinchor",
     description: "Thème sombre élégant : fond vert profond, textes ivoire, détails or.",
     swatch: ["#11271f", "#173f32", "#f7f3ea", "#b69a60"],
   },

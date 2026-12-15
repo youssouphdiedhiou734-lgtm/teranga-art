@@ -4,7 +4,7 @@ import { HandHeart, MapPin, ShieldCheck } from "lucide-react";
 import { ContentShell, DemoNote } from "@/components/content/content-shell";
 import { getCategories } from "@/lib/data";
 
-export const metadata = { title: "À propos", description: "TERANGA ART, boutique d'artisanat africain basée à Dakar : notre démarche et nos engagements." };
+export const metadata = { title: "À propos", description: "TERANGA ART, boutique d'artisanat africain basée à Ziguinchor : notre démarche et nos engagements." };
 
 export default async function AboutPage() {
   const categories = await getCategories();
@@ -33,7 +33,7 @@ export default async function AboutPage() {
           <ul className="grid gap-3">
             {[
               { icon: HandHeart, t: "Fait main", d: "Des pièces artisanales, en petites séries." },
-              { icon: MapPin, t: "Basé à Dakar", d: "Livraison à domicile ou retrait à l'atelier." },
+              { icon: MapPin, t: "Basé à Ziguinchor", d: "Livraison à domicile ou retrait à l'atelier." },
               { icon: ShieldCheck, t: "Commande sécurisée", d: "Prix et stock vérifiés côté serveur." },
             ].map((x) => (
               <li key={x.t} className="flex gap-4 rounded-2xl bg-surface p-4 ring-1 ring-line">

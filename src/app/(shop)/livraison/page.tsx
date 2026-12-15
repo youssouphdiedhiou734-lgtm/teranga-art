@@ -26,7 +26,7 @@ export default async function ShippingPage() {
         <p>Les frais sont calculés automatiquement au moment de la commande, d&apos;après le montant du panier et le mode choisi. Le récapitulatif affiche le total exact avant que vous ne validiez.</p>
         <h2>Délais indicatifs</h2>
         <ul>
-          <li>Dakar et environs : 24 à 72 heures après confirmation.</li>
+          <li>Ziguinchor et environs : 24 à 72 heures après confirmation.</li>
           <li>Autres villes du Sénégal : selon le transporteur, nous vous contactons pour convenir de la livraison.</li>
           <li>Retrait à l&apos;atelier : dès que la commande passe au statut « En préparation » puis « Expédiée ».</li>
         </ul>

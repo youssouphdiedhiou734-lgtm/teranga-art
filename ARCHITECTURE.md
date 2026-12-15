@@ -119,7 +119,7 @@ Consultable en ligne : **/plan-du-site**.
 |---|---|---|
 | CR2-I2 | WordPress ou serveur web installé | Serveur web **Node.js / Next.js** (`npm run build` puis `npm start`) ; serveur de production Vercel |
 | CR4-I1 | Créer un compte éditeur | Admin → Utilisateurs → « Créer le compte éditeur » |
-| CR4-I2 | Changer de thème | Admin → Apparence : Forêt, Terracotta, Nuit de Dakar — appliqué à tout le site |
+| CR4-I2 | Changer de thème | Admin → Apparence : Forêt, Terracotta, Nuit de Ziguinchor — appliqué à tout le site |
 | CR4-I3 | Ajouter une page | Admin → Pages → « Nouvelle page », publiée sur `/p/…` et ajoutée au pied de page |
 | CR4-I4 | Ajouter une extension | Admin → Extensions : installer / activer (bouton WhatsApp, bandeau cookies, compte à rebours promo, newsletter) — effet immédiat |
 
