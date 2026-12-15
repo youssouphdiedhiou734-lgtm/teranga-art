@@ -56,9 +56,11 @@ _Dernière mise à jour : 15 déc. 2026_
   - Mobile 375 px : menu tiroir, fermeture à la navigation, aucun débordement ✔
   - Données remises en état après les tests (thème Forêt, bandeau d'origine, compte client de test redevenu `customer`)
 - Comptes de test (identifiants uniquement dans `.env.local`, jamais dans le dépôt) : client `client.test.teranga@example.com`, éditeur `editeur.test.teranga@example.com`
+- **Pages de contenu** (15/12) : À propos, Contact (formulaire réel → table `contact_messages`, visible au tableau de bord admin), FAQ (accordéons accessibles `<details>`), Livraison et retours, CGV, Mentions légales, Confidentialité, Plan du site (catégories et pages CMS lues en base). Frais de livraison et coordonnées lus dans les réglages, caractère pédagogique et paiements simulés signalés
+- Tests (15/12) : les 8 pages répondent 200 ✔ ; **53 liens internes** (en-tête, pied de page, plan du site, pages) testés, aucun en erreur ✔ ; contact : message trop court refusé, champs conservés ✔ ; envoi réel → enregistré en base (puis supprimé) ✔, formulaire vidé ✔ ; FAQ ouverture/fermeture ✔ ; mobile 375 px sans débordement ✔
 
 ## 🟨 En cours
-- Pages de contenu : À propos, Contact, FAQ, livraison, CGV, mentions légales, confidentialité, plan du site (encore 404)
+- (rien)
 
 ## ⬜ À faire
 - Tests, sécurité, docs restantes, déploiement final (18/12)
