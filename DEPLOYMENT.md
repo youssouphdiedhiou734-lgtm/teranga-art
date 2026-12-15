@@ -61,3 +61,5 @@ npm start        # serveur web Node.js/Next.js sur http://localhost:3000
 | Date | Déploiement | Commit | Résultat |
 |---|---|---|---|
 | 15/12/2026 | `dpl_6mes4BvJ2dYykYkmJgnWof9AxXFN` (production) | `0313027` | ✅ Ready (build 34 s). `https://teranga-art.vercel.app` → HTTP 200, HTTPS, 20 cartes produits chargées depuis Supabase, sans connexion Vercel |
+| 15/12/2026 | `dpl_5ZFgCgeXkbkQt8gsUseF6ZW6nszx` (production) | `06918cd` | ✅ Ready. Administration en ligne ; `/admin` redirige vers la connexion sans session |
+| 15/12/2026 | production | `580e1a2` | ✅ Ready. 8 pages de contenu en HTTP 200 ; contrôle de 17 pages publiques, des redirections et des en-têtes de sécurité (voir TEST_REPORT §8–9) |

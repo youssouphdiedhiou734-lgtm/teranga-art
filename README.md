@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TERANGA ART
 
-## Getting Started
+> « L'artisanat africain à portée de main. »
 
-First, run the development server:
+Boutique e-commerce d'artisanat africain (textiles, bijoux, maroquinerie, décoration, soins naturels), réalisée pour l'épreuve **CPS Développement Web** (MEFPAI).
+
+**Site en ligne : https://teranga-art.vercel.app**
+
+> ⚠ Projet pédagogique : les 27 produits sont des **données de démonstration** (marquées `is_demo`) et les paiements Wave / Orange Money sont **simulés** — aucun débit réel.
+
+## Fonctionnalités
+
+| Espace | Fonctions |
+|---|---|
+| Boutique | Catégories et sous-catégories, recherche, filtres (prix, promotion, disponibilité), tri, pagination, fiche produit avec galerie, prix en FCFA |
+| Client | Inscription, connexion, mot de passe oublié, panier, commande (livraison à domicile ou retrait), paiement simulé, numéro de commande unique, suivi des 6 statuts, historique, profil |
+| Administration `/admin` | Tableau de bord, produits et photos, catégories, commandes, utilisateurs et **création d'éditeurs**, **pages** (CMS), **thèmes**, **extensions**, réglages |
+| Contenu | À propos, Contact (formulaire réel), FAQ, Livraison et retours, CGV, Mentions légales, Confidentialité, Plan du site |
+
+Rôles : **Administrateur** (tout), **Éditeur** (produits, catégories, pages), **Client** (achats).
+
+## Technologies
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Motion · Lucide · Zod · Supabase (PostgreSQL, Auth, Storage) · Vercel · Git / GitHub.
+
+## Installation locale
+
+Prérequis : Node.js 20+ (testé avec Node 24), npm, un projet Supabase.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/youssouphdiedhiou734-lgtm/teranga-art.git
+cd teranga-art
+npm install
+cp .env.example .env.local     # puis renseigner les valeurs (voir ci-dessous)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Variables (`.env.local`, jamais versionné) :
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Rôle |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | URL du projet Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clé publiable (soumise aux règles RLS) |
+| `NEXT_PUBLIC_SITE_URL` | URL du site (`http://localhost:3000` en local) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Clé secrète, **serveur uniquement** (création des comptes éditeur) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Base de données : exécuter dans l'ordre les migrations de `supabase/migrations/` (`0001_schema`, `0002_seed`, `0003_hardening`).
+Premier administrateur, après inscription sur le site :
 
-## Learn More
+```sql
+update public.profiles set role = 'admin' where email = 'votre@email';
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Commandes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Commande | Effet |
+|---|---|
+| `npm run dev` | Serveur de développement (http://localhost:3000) |
+| `npm run build` | Compilation de production |
+| `npm start` | **Serveur web Node.js de production** (preuve CR2-I2) |
+| `npm run lint` | Vérification ESLint |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Documentation
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Fichier | Contenu |
+|---|---|
+| [CPS_REQUIREMENTS.md](CPS_REQUIREMENTS.md) | Grille officielle CR1–CR4 et **grille de conformité** |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Besoins, architecture, choix techniques, arborescence (CR1, CR2-I1) |
+| [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) | Tables, relations, fonctions SQL, règles d'accès |
+| [SECURITY.md](SECURITY.md) | Mesures de sécurité |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Hébergement, domaine, paramètres d'accès (CR3) |
+| [TEST_REPORT.md](TEST_REPORT.md) | Tests réalisés et résultats |
+| [EXAM_PREPARATION.md](EXAM_PREPARATION.md) | Réponses à la partie théorique, scénario de démonstration |
+| [PROGRESS.md](PROGRESS.md) | Journal d'avancement |

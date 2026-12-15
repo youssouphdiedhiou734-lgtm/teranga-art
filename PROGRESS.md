@@ -58,12 +58,15 @@ _Dernière mise à jour : 15 déc. 2026_
 - Comptes de test (identifiants uniquement dans `.env.local`, jamais dans le dépôt) : client `client.test.teranga@example.com`, éditeur `editeur.test.teranga@example.com`
 - **Pages de contenu** (15/12) : À propos, Contact (formulaire réel → table `contact_messages`, visible au tableau de bord admin), FAQ (accordéons accessibles `<details>`), Livraison et retours, CGV, Mentions légales, Confidentialité, Plan du site (catégories et pages CMS lues en base). Frais de livraison et coordonnées lus dans les réglages, caractère pédagogique et paiements simulés signalés
 - Tests (15/12) : les 8 pages répondent 200 ✔ ; **53 liens internes** (en-tête, pied de page, plan du site, pages) testés, aucun en erreur ✔ ; contact : message trop court refusé, champs conservés ✔ ; envoi réel → enregistré en base (puis supprimé) ✔, formulaire vidé ✔ ; FAQ ouverture/fermeture ✔ ; mobile 375 px sans débordement ✔
+- **Documentation** (15/12) : README, ARCHITECTURE (besoins, schéma, motivations, outils, arborescence, équivalents WordPress), DATABASE_SCHEMA, SECURITY, TEST_REPORT (≈ 100 vérifications réelles), EXAM_PREPARATION (7 réponses théoriques, scénario de démo, plan de secours WordPress, liste de la veille) ; grille de conformité de CPS_REQUIREMENTS mise à jour (15/15 indicateurs vérifiés, 3 à faire valider)
+- Tests de production (15/12) : 17 pages publiques en 200, routes protégées → connexion, en-têtes de sécurité présents, 7 tentatives anonymes refusées (RLS) ; serveur Node.js local `next start` → 200 (preuve CR2-I2)
 
 ## 🟨 En cours
 - (rien)
 
 ## ⬜ À faire
-- Tests, sécurité, docs restantes, déploiement final (18/12)
+- Répétition chronométrée de la démonstration (EXAM_PREPARATION partie 2) et liste de contrôle de la veille (18/12)
+- Facultatif : supprimer la commande de test TA-261215-1001 et les comptes de test avant l'examen
 
 ## ⛔ Bloqué
 - (rien)
