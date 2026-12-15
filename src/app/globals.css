@@ -19,7 +19,7 @@
   --sand: #d9c5a2;
   --gold: #b69a60;
   --line: #e4d8c2;
-  --hero-overlay: rgba(23, 63, 50, 0.55);
+  --hero-overlay: rgba(23, 63, 50, 0.86);
   --brand: #173f32;
 }
 
@@ -37,7 +37,7 @@
   --sand: #d9c5a2;
   --gold: #b69a60;
   --line: #e8d5c5;
-  --hero-overlay: rgba(56, 43, 35, 0.55);
+  --hero-overlay: rgba(56, 43, 35, 0.84);
   --brand: #b96545;
 }
 
@@ -55,7 +55,7 @@
   --sand: #d9c5a2;
   --gold: #b69a60;
   --line: #2a5a49;
-  --hero-overlay: rgba(12, 31, 24, 0.65);
+  --hero-overlay: rgba(12, 31, 24, 0.9);
   --brand: #f7f3ea;
 }
 

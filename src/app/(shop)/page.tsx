@@ -27,7 +27,7 @@ export default async function HomePage() {
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <HeroImage src={imageUrl(HERO, 2000)} />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(100deg, var(--hero-overlay) 20%, rgba(23,63,50,0.15) 75%)" }} />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(100deg, var(--hero-overlay) 0%, var(--hero-overlay) 38%, rgba(23,63,50,0.35) 72%, rgba(23,63,50,0.15) 100%)" }} />
         </div>
         <div className="mx-auto grid min-h-[calc(100svh-108px)] max-w-7xl items-center gap-10 px-5 py-20 lg:grid-cols-[1.25fr_0.75fr] lg:px-8">
           <div className="max-w-2xl text-[#f7f3ea]">

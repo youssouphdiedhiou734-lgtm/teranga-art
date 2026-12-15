@@ -4,7 +4,7 @@
 -- Sécurité : RLS sur toutes les tables, commande créée par une fonction serveur
 --            qui recalcule les prix (jamais confiance au navigateur).
 
-create extension if not exists pgcrypto;
+-- gen_random_uuid() est natif depuis PostgreSQL 13 : aucune extension requise.
 
 -- ───────────────────────── PROFILES ─────────────────────────
 create table public.profiles (
