@@ -1,0 +1,16 @@
+Preuve CR2-I2 — serveur web Node.js / Next.js de production, lancé en local le 18/12/2026
+Commandes : npm run build  puis  npx next start -p 3100
+(adresse réseau locale masquée)
+
+▲ Next.js 16.5.1
+- Local:         http://localhost:3100
+- Network:       http://[adresse locale masquée]:3100
+✓ Ready in 771ms
+✓ Running next.config.ts took 113ms
+
+Requêtes envoyées ensuite (curl) :
+/              → 200
+/boutique      → 200
+/robots.txt    → 200
+/n-existe-pas  → 404 (page 404 personnalisée)
+Serveur arrêté après le test (plus de réponse sur le port 3100).

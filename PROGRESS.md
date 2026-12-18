@@ -66,6 +66,7 @@ _Dernière mise à jour : 15 déc. 2026_
 
 ## ⬜ À faire
 - Répétition chronométrée de la démonstration (EXAM_PREPARATION partie 2) et liste de contrôle de la veille (18/12)
+- (fait) **Audit final et dossier d'examen (18/12)** : audit code / sécurité / base / site en ligne (TEST_REPORT §13, Z1–Z16) ; corrections 404 générale, robots.txt, sitemap.xml (commit 84e27e6, en ligne) ; sauvegarde des 10 documents dans docs/archive-2026-12-18/ puis mise à jour factuelle ; grille CPS réécrite sur 8 points avec états honnêtes (CR2-I2, CR3-I1, CR4-I2, CR4-I4 « à confirmer ») ; 14 captures réelles du site public + sortie du serveur Node dans docs/preuves/ (captures admin : liste à faire par l'étudiant) ; EXAM_PREPARATION.md réécrit (12 sections, discours, démo 10 min, questions du jury)
 - (fait) Page « Nouveautés » corrigée (18/12) : elle affichait la boutique entière ; c'est maintenant un vrai filtre (produits ajoutés ces 30 derniers jours, combinable avec les autres filtres), testé bureau et mobile (TEST_REPORT C12–C16)
 - (fait) Bouton « Se déconnecter » dans la barre latérale de l'admin, bureau et mobile (18/12) : testé admin + client (TEST_REPORT D1–D3). Compte temporaire de test créé puis supprimé
 - (fait) Multilingue FR/EN : analysé le 18/12, **reporté après l'examen** à la demande (≈ 88 fichiers, ≈ 600 textes ; prévoir une branche + aperçu Vercel)
@@ -78,7 +79,10 @@ _Dernière mise à jour : 15 déc. 2026_
 
 ## 🔍 À vérifier
 - Format de l'examen : projet préparé autorisé ou réalisation sur place ?
-- Acceptation par l'évaluateur des équivalents CR2-I2, CR4-I2, CR4-I4
+- Acceptation par l'évaluateur des équivalents CR2-I2, CR4-I2, CR4-I4 et du sous-domaine (CR3-I1)
+- Captures de l'espace admin, Vercel, Supabase, GitHub (docs/preuves/README.md) — à faire par l'étudiant
+- Plan de secours WordPress non répété (XAMPP présent, WordPress à télécharger)
+- Création d'éditeur, thème, extensions et envoi de photos : rejouer une fois sur le site en ligne
 
 ## Journal des décisions
 | Date | Décision | Raison |
@@ -90,3 +94,5 @@ _Dernière mise à jour : 15 déc. 2026_
 | 15/12 | Nouveau projet Supabase dédié plutôt que réactiver l'ancien (en pause) | Ne pas toucher aux données existantes ; coût 0 $ |
 | 15/12 | Protection Vercel limitée aux prévisualisations | La production doit être publique (CR3-I3) |
 | 15/12 | Ajout des tables `newsletter_subscribers`, `contact_messages`, `extensions` | Aucun bouton sans fonction ; support de CR4-I4 |
+| 18/12 | Équivalents WordPress marqués « à confirmer » et non « conformes » | Seul le jury peut les accepter ; ne pas surévaluer |
+| 18/12 | Captures admin laissées à l'étudiant | Aucun mot de passe saisi par l'assistant sur le site en production |

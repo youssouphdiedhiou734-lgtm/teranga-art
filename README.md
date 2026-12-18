@@ -12,10 +12,11 @@ Boutique e-commerce d'artisanat africain (textiles, bijoux, maroquinerie, décor
 
 | Espace | Fonctions |
 |---|---|
-| Boutique | Catégories et sous-catégories, recherche, filtres (prix, promotion, disponibilité), tri, pagination, fiche produit avec galerie, prix en FCFA |
+| Boutique | Catégories et sous-catégories, recherche, filtres (prix, promotion, **nouveautés des 30 derniers jours**, disponibilité), tri, pagination, fiche produit avec galerie, prix en FCFA |
 | Client | Inscription, connexion, mot de passe oublié, panier, commande (livraison à domicile ou retrait), paiement simulé, numéro de commande unique, suivi des 6 statuts, historique, profil |
-| Administration `/admin` | Tableau de bord, produits et photos, catégories, commandes, utilisateurs et **création d'éditeurs**, **pages** (CMS), **thèmes**, **extensions**, réglages |
-| Contenu | À propos, Contact (formulaire réel), FAQ, Livraison et retours, CGV, Mentions légales, Confidentialité, Plan du site |
+| Administration `/admin` | Tableau de bord, produits et photos (jusqu'à 6 dès la création, réduites automatiquement), catégories, commandes et statuts, utilisateurs et **création d'éditeurs**, **pages** (CMS), **thèmes**, **extensions**, réglages, déconnexion |
+| Contenu | À propos, Contact (formulaire réel), FAQ, Livraison et retours, CGV, Mentions légales, Confidentialité, Plan du site, page 404 personnalisée |
+| Référencement | Titres et descriptions par page, `/robots.txt` (espaces privés exclus), `/sitemap.xml` généré depuis la base |
 
 Rôles : **Administrateur** (tout), **Éditeur** (produits, catégories, pages), **Client** (achats).
 
@@ -69,5 +70,8 @@ update public.profiles set role = 'admin' where email = 'votre@email';
 | [SECURITY.md](SECURITY.md) | Mesures de sécurité |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Hébergement, domaine, paramètres d'accès (CR3) |
 | [TEST_REPORT.md](TEST_REPORT.md) | Tests réalisés et résultats |
-| [EXAM_PREPARATION.md](EXAM_PREPARATION.md) | Réponses à la partie théorique, scénario de démonstration |
+| [EXAM_PREPARATION.md](EXAM_PREPARATION.md) | Dossier de présentation au jury : discours, démonstration, questions/réponses, partie théorique, plan de secours |
+| [PROJECT_PLAN.md](PROJECT_PLAN.md) | Plan de réalisation et stratégie |
+| [docs/preuves/](docs/preuves/) | Captures d'écran réelles du site (dossier de preuves) |
+| [docs/archive-2026-12-18/](docs/archive-2026-12-18/) | Sauvegarde des documents avant la mise à jour du 18/12 |
 | [PROGRESS.md](PROGRESS.md) | Journal d'avancement |

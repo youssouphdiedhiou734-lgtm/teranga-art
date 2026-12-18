@@ -43,7 +43,7 @@ Le rôle d'un compte ne peut être changé que par un administrateur (trigger `p
 - Tous les formulaires sont validés **côté serveur** par **Zod** (types, longueurs, formats e-mail, téléphone, slug, nombres entiers).
 - Requêtes via le client Supabase (paramétrées) : pas de SQL construit par concaténation. Les termes de recherche sont nettoyés des caractères de syntaxe (`%`, `,`, `(`, `)`).
 - **XSS** : React échappe tout le texte affiché ; le contenu des pages CMS est rendu par `RichText` **sans interpréter de HTML** (testé avec une balise `<script>`, affichée comme du texte).
-- Envoi de photos : types acceptés JPEG, PNG, WebP uniquement, 4 Mo maximum, nom de fichier aléatoire (UUID) ; liens d'images limités à Unsplash et au stockage Supabase du projet.
+- Envoi de photos : types acceptés JPEG, PNG, WebP uniquement ; réduction dans le navigateur (WebP, 1600 px), puis **4 Mo maximum revérifiés côté serveur** ; nom de fichier aléatoire (UUID) ; 6 photos maximum à la création ; liens d'images limités à Unsplash et au stockage Supabase du projet.
 - Limites de taille en base (`check`) sur les messages de contact et la newsletter.
 
 ## 6. En-têtes HTTP et transport
@@ -51,22 +51,43 @@ Le rôle d'un compte ne peut être changé que par un administrateur (trigger `p
 Configurés dans `next.config.ts` et vérifiés sur le site en ligne :
 - HTTPS obligatoire (Vercel, en-tête `Strict-Transport-Security`).
 - `X-Frame-Options: DENY` (anti-clickjacking), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (caméra, micro, géolocalisation désactivés).
-- Pages d'administration exclues des moteurs de recherche (`robots: noindex`).
+- Pages d'administration exclues des moteurs de recherche (`robots: noindex`) ; `/robots.txt` interdit aussi `/admin`, `/compte`, `/commande` et `/panier`.
 
 ## 7. Durcissement Supabase
 
 - Analyse de sécurité Supabase (advisors) traitée : `0003_hardening.sql` retire l'exécution de `handle_new_user` à l'API et réserve `admin_stats` aux utilisateurs connectés (contrôle de rôle dans la fonction).
 - Fonctions `security definer` avec `search_path` fixé.
+- **Alertes restantes de l'analyse Supabase (18/12), examinées une par une et conservées volontairement** :
+  - `is_admin()`, `is_staff()`, `current_role_name()` appelables par tous : ce sont des fonctions utilisées **dans les règles RLS** ; elles ne renvoient qu'un vrai/faux sur l'utilisateur courant (un visiteur anonyme obtient `false`).
+  - `admin_stats()` : vérifie `is_admin()` à l'intérieur et lève une erreur sinon ; interdite aux visiteurs anonymes (testé : 401).
+  - `place_order()` et `simulate_payment()` : réservées aux utilisateurs connectés et limitées à **leurs propres** commandes (`auth.uid()`).
+  - Protection des mots de passe divulgués (HaveIBeenPwned) : désactivée — réglage du tableau de bord Supabase, à activer par le propriétaire si son offre le permet.
 - Stockage des photos : lecture publique, écriture réservée à l'équipe.
 
-## 8. Honnêteté et données personnelles
+## 8. Contrôle d'intrusion anonyme (18/12, site en production)
+
+Avec la seule clé publique (celle que tout visiteur possède), appels directs à l'API Supabase :
+
+| Tentative | Résultat |
+|---|---|
+| Lire profils, commandes, lignes, paiements, messages, abonnés | listes vides (RLS) |
+| Lire les produits non publiés | liste vide |
+| Créer un produit | refusé (401) |
+| Changer le thème du site | aucune ligne modifiée |
+| Appeler `admin_stats` / `place_order` | refusé |
+| Envoyer un fichier dans le stockage | refusé |
+| `is_admin()` | `false` |
+
+Aucun secret dans l'historique Git (recherche de jetons dans tous les commits : 0 résultat) ; `npm audit` : 0 vulnérabilité.
+
+## 9. Honnêteté et données personnelles
 
 - Paiements Wave / Orange Money **simulés et signalés** partout ; aucune donnée bancaire demandée.
 - Produits de démonstration marqués, aucun faux avis, aucune fausse certification.
 - Cookies uniquement techniques (session) ; panier dans le stockage local du navigateur.
 - Politique de confidentialité publiée (`/confidentialite`).
 
-## 9. Limites connues
+## 10. Limites connues
 
 - Pas de limitation du nombre d'envois du formulaire de contact (anti-spam) : à ajouter avant une exploitation réelle (captcha ou limite par adresse IP).
 - Confirmation de l'e-mail désactivée à l'inscription : le serveur d'e-mails gratuit de Supabase n'envoie qu'aux membres de l'équipe. À réactiver avec un fournisseur SMTP en production réelle.

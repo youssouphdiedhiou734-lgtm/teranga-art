@@ -3,6 +3,8 @@
 Base **PostgreSQL** hébergée par Supabase (projet `teranga-art`, région eu-west-1).
 Migrations versionnées dans `supabase/migrations/` : `0001_schema.sql` (tables, fonctions, règles d'accès), `0002_seed.sql` (données de démonstration), `0003_hardening.sql` (durcissement des droits d'exécution).
 
+Vérifié le 18/12 : les 3 migrations sont appliquées sur la base de production (`0001_schema`, `0002_seed`, `0003_hardening`), RLS est actif sur les 12 tables, 23 règles d'accès sur les tables + 4 sur le stockage.
+
 Montants : entiers en **FCFA** (pas de centimes). Identifiants : `uuid`.
 
 ## 1. Schéma relationnel
@@ -108,3 +110,5 @@ Inscriptions (e-mail unique) et messages du formulaire de contact (`is_read`). L
 ## 5. Données de démonstration (`0002_seed.sql`)
 
 22 catégories (8 principales, 14 sous-catégories), 27 produits **tous marqués `is_demo`**, 34 images (Unsplash), 1 page CMS (« Nos artisans »), 4 réglages, 4 extensions (newsletter installée et active).
+
+État réel au 18/12 : 27 produits publiés (2 épuisés), 2 comptes (1 administrateur, 1 client), 1 commande réelle passée sur le site (en attente), thème Forêt. Les réglages d'adresse ont été localisés à **Ziguinchor** le 15/12.

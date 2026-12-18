@@ -71,31 +71,59 @@ Compétences évaluées : **Concevoir un site web · Assurer la gestion du site 
 
 ## 5. Grille de conformité et preuves (application Next.js personnalisée)
 
-Légende état : ⬜ à faire · 🟨 en cours · ✅ conforme vérifié · ⚠ nécessite l'accord de l'évaluateur
+> **Mise à jour : audit du 18/12/2026.** États possibles : ✅ **validé** (réalisé et testé) · 🟨 **partiellement validé** · ❌ **non validé** · ❓ **à confirmer** (réalisé et testé, mais l'acceptation dépend du jury).
+> Les fonctionnalités personnalisées ne sont **pas** considérées comme des équivalents officiellement acceptés des notions WordPress : elles sont marquées ❓ tant que l'encadreur ne les a pas validées.
+> Preuves visuelles : dossier [`docs/preuves/`](docs/preuves/) (captures réelles, voir son `README.md`). Tests : [TEST_REPORT.md](TEST_REPORT.md).
 
-> **État au 15/12/2026 : les 15 indicateurs sont réalisés et vérifiés** (preuves dans `TEST_REPORT.md`). Trois d'entre eux (CR2-I2, CR4-I2, CR4-I4) reposent sur un équivalent de la notion WordPress : faire valider l'équivalence par l'évaluateur (voir `ARCHITECTURE.md` §6 et le plan de secours de `EXAM_PREPARATION.md`).
+### CR1 — Architecture (20 %)
 
-| Indicateur | Exigence officielle | Fonctionnalité / équivalent | Preuve prévue | Test | État | Limites | Validation évaluateur ? |
-|---|---|---|---|---|---|---|---|
-| CR1-I1 | Besoins du client identifiés | Analyse des besoins (ARCHITECTURE.md §1) | Document + slide oral | Relecture | ✅ | — | Non |
-| CR1-I2 | Architecture respecte les besoins | Schéma d'architecture + matrice besoin→module | ARCHITECTURE.md | Relecture | ✅ | — | Non |
-| CR1-I3 | Motivation de la technologie | Justification Next.js / Supabase / Vercel | ARCHITECTURE.md §3 | Relecture | ✅ | — | Non |
-| CR1-I4 | Choix de l'outil de conception | VS Code + Claude Code + Figma/wireframes + Git | ARCHITECTURE.md §4 | Relecture | ✅ | — | Non |
-| CR2-I1 | Pages identifiées | Arborescence (plan du site) documentée + page `/plan-du-site` | ARCHITECTURE.md + page | Navigation | ✅ | — | Non |
-| CR2-I2 | **WordPress ou serveur web installé** | Serveur web **Node.js / Next.js** installé localement (`npm run build && npm start`) + serveur de production Vercel | Démo terminal + URL en ligne | Lancement serveur | ✅ | Pas d'Apache/Nginx « classique » | **⚠ Oui** (si l'évaluateur attend Apache/XAMPP) |
-| CR2-I3 | Pages alimentées | Catalogue ≥ 20 produits démo + pages de contenu rédigées | Captures + site en ligne | Test visuel | ✅ | Données de démonstration signalées | Non |
-| CR2-I4 | Liens entre pages | Header, footer, breadcrumbs, liens catégories/produits | Test liens cassés | Crawl automatique | ✅ | — | Non |
-| CR3-I1 | Nom de domaine choisi | `teranga-art.vercel.app` (gratuit) ; domaine personnalisé seulement si achat autorisé | URL | Accès | ✅ | Sous-domaine Vercel ≠ domaine acheté | **⚠ Oui** si domaine personnalisé exigé |
-| CR3-I2 | Paramètres d'accès récupérés | Comptes GitHub / Vercel / Supabase ; variables d'environnement configurées (jamais affichées) | DEPLOYMENT.md + démo tableau de bord | Vérif. config | ✅ | Les secrets ne sont jamais montrés | Non |
-| CR3-I3 | Site accessible en ligne | Déploiement Vercel public | URL testée depuis un autre réseau / mobile | HTTP 200 | ✅ | — | Non |
-| CR4-I1 | Créer un compte éditeur | Admin → Utilisateurs → « Créer un éditeur » (rôle `editor`, permissions limitées) | Démo live | Test permissions | ✅ | — | Non |
-| CR4-I2 | **Changer un thème** | Gestionnaire de **thèmes** dans l'admin : ≥ 2 thèmes complets (ex. « Forêt » officiel, « Terracotta », « Nuit »), activation en un clic, appliqué à tout le site | Démo live | Test visuel avant/après | ✅ | Pas un thème WordPress | **⚠ Oui** |
-| CR4-I3 | Ajouter de nouvelles pages | Admin → Pages : créer/publier une page (titre, slug, contenu), ajout automatique au menu/footer | Démo live | Création + accès URL | ✅ | — | Non (équivalent direct) |
-| CR4-I4 | **Ajouter une nouvelle extension** | Gestionnaire d'**extensions** : catalogue de modules (bouton WhatsApp, bandeau promo, newsletter, chat…) à **installer/activer** depuis l'admin, effet immédiat sur le site | Démo live | Activation + effet visible | ✅ | Pas un plugin WordPress ; modules embarqués dans le code | **⚠ Oui — risque le plus élevé** |
+| Ind. | Exigence officielle | Fonctionnalité TERANGA ART | Emplacement | Preuve visuelle | Test | Résultat | État | Limites / validation |
+|---|---|---|---|---|---|---|---|---|
+| I1 | Besoins du client identifiés | Analyse des 7 besoins du sujet (S1–S7) | ARCHITECTURE.md §1, §2 (matrice besoin → module) | Document + oral | Relecture croisée avec le sujet | Les 7 besoins couverts | ✅ | Se valide à l'oral |
+| I2 | Architecture respecte les besoins | Navigateur → Next.js (Vercel) → Supabase ; 3 rôles | ARCHITECTURE.md §2 (schéma), DATABASE_SCHEMA.md | Schéma + site | Chaque besoin S1–S7 démontrable sur le site | Conforme | ✅ | — |
+| I3 | Motivations de la technologie | Next.js, Supabase, Vercel, Tailwind, Zod justifiés | ARCHITECTURE.md §3, EXAM_PREPARATION.md | Oral | Relecture | Justifications rédigées | ✅ | Savoir comparer avec WordPress |
+| I4 | Choix de l'outil de conception | VS Code + Claude Code (assistant IA) + Git/GitHub ; prototypage dans le navigateur | ARCHITECTURE.md §4 | Oral | Relecture | Pas de maquette Figma : ne pas en revendiquer | ✅ | Assumer l'usage d'un assistant IA et savoir expliquer le code |
+
+### CR2 — Développement (45 %, éliminatoire)
+
+| Ind. | Exigence officielle | Fonctionnalité TERANGA ART | Emplacement | Preuve visuelle | Test | Résultat | État | Limites / validation |
+|---|---|---|---|---|---|---|---|---|
+| I1 | Pages identifiées | 36 pages ; arborescence publique, client, admin ; page `/plan-du-site` | ARCHITECTURE.md §5, `src/app/**/page.tsx` | `10-plan-du-site` | Liste des routes dans le code (18/12) | 36 pages + routes techniques | ✅ | — |
+| I2 | **WordPress ou serveur web installé** | Serveur web **Node.js / Next.js** installé et lancé (`npm run build` puis `npm start`) ; serveur de production Vercel | `package.json`, DEPLOYMENT.md §5 | `serveur-node-next-start.txt` (sortie réelle) + démo terminal | `next start` local (15/12 et 18/12) | « Ready in 771 ms », pages en 200 | ❓ | **À faire accepter** : ce n'est ni WordPress ni Apache/XAMPP. Plan de secours : EXAM_PREPARATION.md partie D |
+| I3 | Pages alimentées | 27 produits (photos, prix, descriptions), 22 catégories, 8 pages de contenu rédigées, 1 page CMS | `supabase/migrations/0002_seed.sql`, `src/app/(shop)/*` | `01`…`07`, `11` | Contrôle visuel + SQL | Contenus présents ; produits marqués « démonstration » | ✅ | Données de démonstration (honnêtement signalées) |
+| I4 | Liens entre pages | En-tête, méga-menu, pied de page, fil d'Ariane, produits similaires, 404 | `src/components/layout/*` | `02`, `10`, `12`, `21` | Exploration automatique (15/12) : 53 liens, 0 cassé ; 404 vérifiée 18/12 | Aucun lien cassé | ✅ | À rejouer après toute modification |
+
+### CR3 — Hébergement (15 %)
+
+| Ind. | Exigence officielle | Fonctionnalité TERANGA ART | Emplacement | Preuve visuelle | Test | Résultat | État | Limites / validation |
+|---|---|---|---|---|---|---|---|---|
+| I1 | Nom de domaine choisi | `teranga-art.vercel.app` (sous-domaine gratuit, HTTPS) | DEPLOYMENT.md §2 | Barre d'adresse | Accès HTTPS | OK | ❓ | Sous-domaine ≠ domaine acheté ; **aucun achat sans l'accord du propriétaire**. À faire accepter |
+| I2 | Paramètres d'accès récupérés | Comptes GitHub / Vercel / Supabase ; 4 variables d'environnement sur Vercel | DEPLOYMENT.md §3 | Démo du tableau de bord Vercel (sans afficher les secrets) | Lecture de la configuration Vercel (18/12) | 4 variables, clé de service « sensitive » | ✅ | Ne jamais afficher la clé de service |
+| I3 | Site accessible en ligne | Déploiement Vercel public, déploiement automatique depuis GitHub | DEPLOYMENT.md §6 | `01`, `20` (captures du site en ligne) | 18 pages publiques en 200 (18/12) ; 0 erreur d'exécution sur 7 jours | En ligne | ✅ | Tester aussi depuis le téléphone le jour J |
+
+### CR4 — Administration (20 %)
+
+| Ind. | Exigence officielle | Fonctionnalité TERANGA ART | Emplacement | Preuve visuelle | Test | Résultat | État | Limites / validation |
+|---|---|---|---|---|---|---|---|---|
+| I1 | Créer un compte éditeur | Admin → Utilisateurs → « Créer le compte éditeur » (rôle `editor`, droits limités) | `src/app/admin/utilisateurs`, `createEditor` dans `actions/admin.ts` | `26` (à capturer, voir docs/preuves/README.md) | Création + refus des pages admin réservées (15/12, local) | Compte créé ; éditeur limité (menu, URL, RLS) | ✅ (❓ en ligne) | Testé en local sur la base de production ; à rejouer en ligne pendant la démo |
+| I2 | **Changer un thème** | Admin → Apparence : 3 thèmes (Forêt, Terracotta, Nuit de Ziguinchor), appliqués à tout le site | `src/lib/themes.ts`, `globals.css`, `/admin/apparence` | `27`, `27b` (à capturer) | Changement + vérification sur le site (15/12, local) | Thème appliqué partout | ❓ | **Pas un thème WordPress** : à faire accepter |
+| I3 | Ajouter de nouvelles pages | Admin → Pages → « Nouvelle page » ; publiée sur `/p/…` et ajoutée au pied de page | `/admin/pages`, `src/app/(shop)/p/[slug]` | `11-page-cms-nos-artisans` ; `29` (à capturer) | Création, publication, protection XSS (15/12) | Page visible en ligne | ✅ | Équivalent direct |
+| I4 | **Ajouter une nouvelle extension** | Admin → Extensions : installer / activer / désactiver / désinstaller 4 modules (WhatsApp, cookies, compte à rebours, newsletter) | table `extensions`, `src/components/extensions/*`, `/admin/extensions` | `28`, `28b` (à capturer) | Cycle complet WhatsApp (15/12, local) | Effet immédiat sur le site | ❓ | **Risque le plus élevé** : modules intégrés au code, pas des plugins WordPress téléchargés. Plan de secours WordPress |
+
+### Synthèse
+
+| Critère | Poids | Indicateurs | État global | Risque |
+|---|---|---|---|---|
+| CR1 | 20 % | 4/4 ✅ | Réussi si l'oral est maîtrisé | Faible |
+| CR2 | 45 % | 3 ✅ + I2 ❓ | Réussi **si** le serveur Node.js est accepté | Moyen (éliminatoire) |
+| CR3 | 15 % | 2 ✅ + I1 ❓ | Réussi si le sous-domaine est accepté | Faible à moyen |
+| CR4 | 20 % | 2 ✅ + I2 ❓ + I4 ❓ | Dépend du jury | **Élevé** |
+
+Scénarios : tout accepté → 100 % ; CR4 refusé seul → 80 % (validé) ; CR4 **et** CR3 refusés → 65 % (**non validé**) ; CR2 refusé → 55 % (**non validé**). D'où la priorité : **poser la question à l'encadreur avant la démonstration** et garder le plan de secours WordPress prêt.
 
 ## 6. Points de vigilance pour le jour de l'examen
 
 1. **Format de l'épreuve** : le sujet demande de « créer, administrer et mettre en ligne » en 5 h « avec les supports mis à votre disposition ». Vérifier auprès de l'établissement si un projet **préparé à l'avance** peut être présenté, ou si tout doit être réalisé **sur place**.
 2. **Terminologie WordPress** (CR2-I2, CR4-I2, CR4-I4) : faire valider les équivalences par l'évaluateur **avant** l'épreuve si possible.
-3. **Plan de secours recommandé** : savoir installer en < 45 min un WordPress + WooCommerce (local XAMPP ou hébergeur gratuit) pour démontrer littéralement CR4-I2 et CR4-I4 si l'évaluateur refuse les équivalents. Procédure documentée dans `EXAM_PREPARATION.md` (partie 4).
+3. **Plan de secours recommandé** : savoir installer en < 45 min un WordPress + WooCommerce (local XAMPP ou hébergeur gratuit) pour démontrer littéralement CR4-I2 et CR4-I4 si l'évaluateur refuse les équivalents. Procédure documentée dans `EXAM_PREPARATION.md` (partie D). XAMPP est déjà installé sur le PC (constaté le 18/12) ; WordPress reste à télécharger.
 4. Ne jamais confondre preuve de développement (localhost) et preuve d'hébergement (URL publique).

@@ -90,12 +90,14 @@ Consultable en ligne : **/plan-du-site**.
 
 **Public**
 - `/` Accueil
-- `/boutique` Tous les produits (recherche `?q=`, filtres, tri, pagination)
+- `/boutique` Tous les produits (recherche `?q=`, filtres, tri, pagination) — `?promo=1` Promotions, `?nouveau=1` Nouveautés (ajoutées depuis 30 jours)
 - `/categorie/[slug]` Catégorie (inclut ses sous-catégories)
 - `/produit/[slug]` Fiche produit
 - `/panier` Panier
 - `/a-propos`, `/contact`, `/faq`, `/livraison`, `/cgv`, `/mentions-legales`, `/confidentialite`, `/plan-du-site`
 - `/p/[slug]` Pages créées depuis l'administration
+- Page 404 personnalisée (adresse inconnue, produit/catégorie/page introuvable)
+- `/robots.txt` et `/sitemap.xml` (générés par Next.js depuis la base)
 
 **Compte client** (connexion requise sauf les trois premières)
 - `/connexion`, `/inscription`, `/mot-de-passe-oublie`
@@ -111,9 +113,13 @@ Consultable en ligne : **/plan-du-site**.
 - `/admin/pages`, `/admin/pages/nouvelle`, `/admin/pages/[id]`
 - Administrateur seulement : `/admin/commandes`, `/admin/commandes/[numero]`, `/admin/utilisateurs`, `/admin/apparence`, `/admin/extensions`, `/admin/reglages`
 
+**Total : 36 pages** (`page.tsx`) + 1 route technique (`/auth/confirm`), vérifié dans le code le 18/12.
+
 **Navigation** (CR2-I4) : en-tête avec méga-menu des catégories, pied de page (informations, pages légales, pages CMS), fil d'Ariane, produits similaires, liens croisés entre pages de contenu.
 
 ## 6. Équivalents des notions WordPress de la grille
+
+> ⚠ Ces correspondances sont **notre proposition**. Elles ne sont pas des équivalents officiellement acceptés : CR2-I2, CR4-I2 et CR4-I4 doivent être **validés par l'encadreur / le jury** (voir CPS_REQUIREMENTS.md §5 et le plan de secours WordPress d'EXAM_PREPARATION.md).
 
 | Indicateur | Notion WordPress | Équivalent TERANGA ART |
 |---|---|---|

@@ -1,6 +1,6 @@
 # TEST_REPORT — TERANGA ART
 
-Tests réellement exécutés le **15 décembre 2026**. Aucun résultat n'est estimé : chaque ligne correspond à une vérification faite dans le navigateur, par script ou par requête SQL.
+Tests réellement exécutés les **15 et 18 décembre 2026** (audit final le 18/12, §13). Aucun résultat n'est estimé : chaque ligne correspond à une vérification faite dans le navigateur, par script ou par requête SQL.
 
 - **Local** : serveur de développement `http://localhost:3000` ; navigateur à 1024 px (bureau) et 375 px (mobile).
 - **Production** : `https://teranga-art.vercel.app` (déploiement du commit `580e1a2`).
@@ -20,6 +20,7 @@ Légende : ✅ réussi · ❌ échec · ⚠ limite connue.
 | Pages de contenu et liens | 7 | ✅ 7/7 |
 | Sécurité (RLS, accès, en-têtes) | 19 | ✅ 19/19 |
 | Mise en ligne et serveur web | 5 | ✅ 5/5 |
+| Audit final du 18/12 (§13) | 16 | ✅ 15/16 (2 anomalies corrigées le jour même, 1 alerte ⚠ documentée) |
 | Responsive (375 px) | 6 | ✅ 6/6 |
 
 ## 2. Qualité du code
@@ -28,7 +29,7 @@ Légende : ✅ réussi · ❌ échec · ⚠ limite connue.
 |---|---|---|
 | Q1 | `npx tsc --noEmit` | ✅ aucune erreur |
 | Q2 | `npm run lint` (ESLint) | ✅ aucune erreur |
-| Q3 | `npm run build` (production) | ✅ compilation réussie, 38 routes |
+| Q3 | `npm run build` (production) | ✅ compilation réussie (15/12 : 38 routes ; 18/12 : 36 pages + routes techniques, robots.txt et sitemap.xml compris) |
 
 ## 3. Catalogue et navigation (local, 1024 px)
 
@@ -218,7 +219,32 @@ Données remises à leur état d'origine après les tests (thème Forêt, bandea
 
 ## 12. Limites connues
 
+- ⚠ Création d'un compte éditeur, changement de thème, extensions et envoi de photos : testés **en local** (sur la base de production), pas encore rejoués sur l'URL en ligne.
+
 - ⚠ Pas d'anti-spam sur le formulaire de contact.
 - ⚠ Confirmation d'e-mail désactivée (limite du service d'e-mails gratuit).
 - ⚠ Tests manuels et scripts ponctuels : pas de suite de tests automatisés intégrée au projet.
 - ⚠ Tests sur Chrome (navigateur intégré) uniquement ; Safari et Firefox non testés.
+
+## 13. Audit final du 18/12/2026
+
+Exécuté sans compte (sauf mention), sur le code du commit `84e27e6` et le site en production.
+
+| # | Test | Résultat |
+|---|---|---|
+| Z1 | `npx tsc --noEmit` · `npx eslint .` · `next build` | ✅ 0 erreur · 0 erreur · compilation réussie |
+| Z2 | `npm audit --omit=dev` | ✅ 0 vulnérabilité |
+| Z3 | Recherche de jetons/clés dans tout l'historique Git | ✅ 0 résultat ; `.env.example` sans valeur réelle |
+| Z4 | Les 16 pages/layouts de `/admin` et toutes les actions de `actions/admin.ts` appellent `requireRole` | ✅ |
+| Z5 | RLS sur les 12 tables ; 23 règles + 4 règles de stockage ; 3 migrations appliquées = fichiers du dépôt | ✅ |
+| Z6 | API Supabase avec la seule clé publique : lecture profils / commandes / lignes / paiements / messages / abonnés / produits non publiés | ✅ listes vides |
+| Z7 | API : créer un produit · changer le thème · `admin_stats` · `place_order` · envoi de fichier | ✅ refusé (401 / aucune ligne / 401 / refusé / refusé) |
+| Z8 | 18 pages publiques en production (dont Nouveautés, Promotions, catégorie, produit, contenu) | ✅ 18/18 en 200 |
+| Z9 | `/compte`, `/compte/commandes`, `/commande`, `/admin`, `/admin/commandes`, `/admin/utilisateurs` sans session | ✅ 307 vers `/connexion` |
+| Z10 | 5 en-têtes de sécurité en production | ✅ 5/5 |
+| Z11 | Variables Vercel : 4 présentes, clé de service de type « sensitive », production seulement | ✅ |
+| Z12 | Erreurs d'exécution Vercel sur 7 jours | ✅ aucune |
+| Z13 | Adresse inconnue `/n-existe-pas` | ❌ avant correction : 404 Next.js par défaut, en anglais → ✅ après `84e27e6` : page TERANGA, statut 404 (local et production) |
+| Z14 | `/robots.txt`, `/sitemap.xml` | ❌ avant : 404 → ✅ après : robots (espaces privés exclus), sitemap de 61 adresses (production) |
+| Z15 | **Serveur web Node.js de production local** (`next start -p 3100`) | ✅ « Ready in 771 ms » ; `/`, `/boutique`, `/robots.txt` en 200, adresse inconnue en 404 ; serveur arrêté ensuite |
+| Z16 | Analyse de sécurité Supabase | ⚠ 9 alertes « security definer » examinées et conservées volontairement (voir SECURITY.md §7) ; protection des mots de passe divulgués désactivée (réglage du propriétaire) |

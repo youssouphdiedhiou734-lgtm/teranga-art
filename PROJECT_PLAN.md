@@ -3,6 +3,22 @@
 > Date de rédaction : 15 décembre 2026. Examen : **19 décembre 2026**.
 > Le calendrier initial prévoyait l'analyse le 14 déc. — elle est faite le 15. Le plan ci-dessous **rattrape ce jour** en compressant les phases.
 
+## 0. Bilan de réalisation (mis à jour le 18/12)
+
+Ce plan est le document **initial** (15/12). La réalisation a été plus rapide que prévu : tout le développement a été fait le **15/12**, puis des corrections et compléments les 15 et 18/12. Écarts avec le plan initial :
+
+| Prévu | Réalisé |
+|---|---|
+| Next.js 15 | **Next.js 16.5** (`proxy.ts` remplace le middleware) |
+| `/recherche`, `/commande/paiement`, `/commande/confirmation/[numero]` | recherche intégrée à `/boutique?q=` ; paiement et suivi sur `/commande/[numero]` |
+| `/compte/commandes` | historique affiché sur `/compte` |
+| `/admin/themes`, `/admin/parametres` | `/admin/apparence`, `/admin/reglages` |
+| 1er déploiement le 16/12 | déployé dès le 15/12 (12 déploiements de production au 18/12, tous « Ready ») |
+| — | ajouts : photos dès la création d'un produit, filtre « Nouveautés », déconnexion admin, 404 générale, robots.txt, sitemap |
+| Multilingue FR/EN | **non prévu, reporté après l'examen** (analyse faite le 18/12) |
+
+Statut des étapes de connexion des comptes (§2) : A, B, C, D faites ; E (domaine personnalisé) **non achetée** — sous-domaine gratuit `teranga-art.vercel.app` retenu.
+
 ## 1. Architecture proposée (à valider)
 
 | Couche | Choix | Justification courte |
