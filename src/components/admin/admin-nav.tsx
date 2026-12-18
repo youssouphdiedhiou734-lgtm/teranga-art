@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { FileText, FolderTree, LayoutDashboard, Menu, Package, Palette, Puzzle, Settings, ShoppingCart, Store, Users, X } from "lucide-react";
+import { FileText, FolderTree, LayoutDashboard, LogOut, Menu, Package, Palette, Puzzle, Settings, ShoppingCart, Store, Users, X } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { signOut } from "@/app/actions/auth";
 
 const ITEMS = [
   { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard, admin: false },
@@ -47,6 +48,11 @@ export function AdminNav({ isAdmin, name, roleLabel }: { isAdmin: boolean; name:
         <Link href="/" className="mt-3 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-[#f7f3ea]/80 hover:bg-white/10">
           <Store size={18} /> Voir la boutique
         </Link>
+        <form action={signOut}>
+          <button type="submit" className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-[#f7f3ea]/80 hover:bg-white/10 hover:text-[#f7f3ea]">
+            <LogOut size={18} /> Se déconnecter
+          </button>
+        </form>
       </div>
     </nav>
   );

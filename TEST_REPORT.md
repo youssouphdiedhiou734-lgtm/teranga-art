@@ -15,7 +15,7 @@ Légende : ✅ réussi · ❌ échec · ⚠ limite connue.
 | Qualité du code (TypeScript, ESLint, build) | 3 | ✅ 3/3 |
 | Catalogue et navigation | 14 | ✅ 14/14 |
 | Panier, compte et commande | 15 | ✅ 15/15 |
-| Administration (admin) | 32 | ✅ 32/32 |
+| Administration (admin) | 35 | ✅ 35/35 |
 | Rôle éditeur | 7 | ✅ 7/7 |
 | Pages de contenu et liens | 7 | ✅ 7/7 |
 | Sécurité (RLS, accès, en-têtes) | 19 | ✅ 19/19 |
@@ -94,6 +94,9 @@ Légende : ✅ réussi · ❌ échec · ⚠ limite connue.
 | P18 | Bouton ✕ sur la 1ʳᵉ photo (375 px) | photo retirée, la suivante devient « Principale », bouton « 2 photos » | ✅ |
 | P19 | Page Modifier : photo de 4,5 Mo | « Prête : 778 Ko après réduction », « Image ajoutée », champ vidé | ✅ |
 | P20 | Suppression du produit de test | produit, images et fichiers Storage : 0/0/0 (SQL) | ✅ |
+| D1 | Admin : « Se déconnecter » en bas de la barre latérale (bureau) | retour à l'accueil, cookie de session supprimé, en-tête « Connexion » ; /admin renvoie ensuite vers /connexion | ✅ |
+| D2 | Admin : même bouton dans le menu mobile (375 px) | visible dans le tiroir, déconnexion et retour à l'accueil | ✅ |
+| D3 | Client : « Se déconnecter » sur Mon compte | retour à l'accueil ; /compte renvoie ensuite vers /connexion | ✅ |
 | K1 | Catégorie « Sous-catégorie test » sous « Vêtements et mode » | créée, visible dans l'arborescence | ✅ |
 | K2 | Modification / suppression | parente correcte ; suppression avec message | ✅ |
 | O1 | Commandes : filtre « Expédiée » | « Aucune commande avec ce statut » | ✅ |
@@ -204,6 +207,7 @@ Données remises à leur état d'origine après les tests (thème Forêt, bandea
 | Mot de passe éditeur resté affiché après création | Formulaire vidé après succès |
 | Accord « référence déjà utilisé » | Corrigé en « utilisée » |
 | Photo de téléphone de plus de 4 Mo refusée avant même d'être réduite | Limite de 20 Mo au choix du fichier, 4 Mo contrôlés après réduction (et côté serveur) |
+| Aucun bouton de déconnexion dans l'admin (seulement sur /compte, inaccessible depuis l'en-tête pour un admin) | Bouton « Se déconnecter » ajouté dans la barre latérale (18/12) |
 | Mobile : bouton ✕ par-dessus l'étiquette « Principale » | Étiquette déplacée en bas de la vignette |
 
 ## 12. Limites connues

@@ -66,6 +66,8 @@ _Dernière mise à jour : 15 déc. 2026_
 
 ## ⬜ À faire
 - Répétition chronométrée de la démonstration (EXAM_PREPARATION partie 2) et liste de contrôle de la veille (18/12)
+- (fait) Bouton « Se déconnecter » dans la barre latérale de l'admin, bureau et mobile (18/12) : testé admin + client (TEST_REPORT D1–D3). Compte temporaire de test créé puis supprimé
+- (fait) Multilingue FR/EN : analysé le 18/12, **reporté après l'examen** à la demande (≈ 88 fichiers, ≈ 600 textes ; prévoir une branche + aperçu Vercel)
 - (fait) Photos dans « Nouveau produit » (15/12) : sélection multiple avec aperçus, réduction automatique (photo de 4,5 Mo → 750 Ko), contrôles format/poids côté navigateur et serveur ; testé en local, bureau et 375 px (TEST_REPORT P13–P20). Compte admin temporaire de test créé puis supprimé
 - (fait) Localisation de la boutique passée de Dakar à **Ziguinchor** (15/12) : textes du site, ville par défaut de la commande, thème « Nuit de Ziguinchor », réglages en base (bandeau, adresse de retrait, adresse de contact) et seed
 - (fait) Nettoyage avant l’examen (15/12) : commande TA-261215-1001 (annulée, stock déjà rendu) et les 2 comptes de test supprimés. Base vérifiée : 1 compte (admin), 0 commande, 0 message, 27 produits, thème Forêt. Le prochain numéro de commande sera TA-…-1002 (séquence non réinitialisée)
