@@ -18,6 +18,8 @@ Bureau : fenêtre 1280 × 800 (image réduite à 800 px de large). Mobile : 375 
 | `10-plan-du-site.jpg` | Arborescence des pages en ligne | CR2-I1, CR2-I4 |
 | `11-page-cms-nos-artisans.jpg` | Page créée depuis l'administration, publiée sur `/p/nos-artisans` | CR4-I3 |
 | `12-page-404.jpg` | Adresse inconnue → page 404 aux couleurs du site (statut HTTP 404) | CR2-I4 |
+| `13-localhost-accueil.jpg` | Le site servi par le **serveur Node.js local** (`npm start`, http://localhost:3000), 18/12 | **CR2-I2** |
+| `14-localhost-plan-du-site.jpg` | Plan du site servi en local | CR2-I1 |
 | `20-mobile-accueil.jpg` | Accueil sur téléphone | Responsive |
 | `21-mobile-menu.jpg` | Menu mobile (catégories, Nouveautés, Promotions, Se connecter) | Responsive, CR2-I4 |
 | `22-mobile-fiche-produit.jpg` | Fiche produit sur téléphone | Responsive |
