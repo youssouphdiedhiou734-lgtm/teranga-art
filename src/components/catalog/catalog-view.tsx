@@ -4,7 +4,7 @@ import { ProductCard } from "@/components/product/product-card";
 import { FiltersPanel } from "@/components/catalog/filters-panel";
 import { SortSelect } from "@/components/catalog/sort-select";
 import { getCategoryTree, getProducts } from "@/lib/data";
-import { catalogHref, PER_PAGE, SORTS, toProductQuery, type CatalogParams, type CatalogSort } from "@/lib/catalog";
+import { catalogHref, NEW_DAYS, PER_PAGE, SORTS, toProductQuery, type CatalogParams, type CatalogSort } from "@/lib/catalog";
 import { formatPrice } from "@/lib/format";
 
 type Props = {
@@ -28,6 +28,7 @@ export async function CatalogView({ basePath, params, categoryIds, activeCategor
   if (params.q) chips.push({ label: `« ${params.q} »`, href: href({ q: "" }) });
   if (params.min != null) chips.push({ label: `dès ${formatPrice(params.min)}`, href: href({ min: undefined }) });
   if (params.max != null) chips.push({ label: `jusqu'à ${formatPrice(params.max)}`, href: href({ max: undefined }) });
+  if (params.nouveau) chips.push({ label: "Nouveautés", href: href({ nouveau: false }) });
   if (params.promo) chips.push({ label: "En promotion", href: href({ promo: false }) });
   if (params.stock) chips.push({ label: "Disponible", href: href({ stock: false }) });
 
@@ -99,6 +100,10 @@ export async function CatalogView({ basePath, params, categoryIds, activeCategor
             <fieldset className="space-y-3">
               <legend className="label">Affiner</legend>
               <label className="flex cursor-pointer items-center gap-3 text-[0.95rem]">
+                <input type="checkbox" name="nouveau" value="1" defaultChecked={params.nouveau} className="h-4 w-4 accent-[var(--accent)]" />
+                Nouveautés ({NEW_DAYS} derniers jours)
+              </label>
+              <label className="flex cursor-pointer items-center gap-3 text-[0.95rem]">
                 <input type="checkbox" name="promo" value="1" defaultChecked={params.promo} className="h-4 w-4 accent-[var(--accent)]" />
                 En promotion
               </label>
@@ -111,7 +116,7 @@ export async function CatalogView({ basePath, params, categoryIds, activeCategor
             <div className="flex flex-col gap-2">
               <button type="submit" className="btn btn-primary w-full !justify-center">Appliquer</button>
               {chips.length > 0 && (
-                <Link href={catalogHref(basePath, params, { q: "", min: undefined, max: undefined, promo: false, stock: false })} className="text-center text-sm text-ink-soft underline-offset-4 hover:underline">
+                <Link href={catalogHref(basePath, params, { q: "", min: undefined, max: undefined, promo: false, nouveau: false, stock: false })} className="text-center text-sm text-ink-soft underline-offset-4 hover:underline">
                   Effacer les filtres
                 </Link>
               )}

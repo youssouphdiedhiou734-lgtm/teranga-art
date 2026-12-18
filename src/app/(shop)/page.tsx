@@ -150,7 +150,7 @@ export default async function HomePage() {
       </section>
 
       {/* ───────── NOUVEAUTÉS ───────── */}
-      <ProductRail eyebrow="Fraîchement arrivées" title="Nouveautés" products={recent.products} href="/boutique?tri=recent" />
+      <ProductRail eyebrow="Fraîchement arrivées" title="Nouveautés" products={recent.products} href="/boutique?nouveau=1" />
 
       {/* ───────── PROMOTIONS ───────── */}
       {promos.products.length > 0 && (

@@ -52,7 +52,7 @@ export function Header({
   }, [mobileOpen]);
 
   const links = [
-    { href: "/boutique?tri=recent", label: "Nouveautés" },
+    { href: "/boutique?nouveau=1", label: "Nouveautés" },
     { href: "/boutique?promo=1", label: "Promotions" },
     { href: "/a-propos", label: "Notre histoire" },
     { href: "/contact", label: "Contact" },

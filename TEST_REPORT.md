@@ -13,7 +13,7 @@ Légende : ✅ réussi · ❌ échec · ⚠ limite connue.
 | Domaine | Tests | Résultat |
 |---|---|---|
 | Qualité du code (TypeScript, ESLint, build) | 3 | ✅ 3/3 |
-| Catalogue et navigation | 14 | ✅ 14/14 |
+| Catalogue et navigation | 19 | ✅ 19/19 |
 | Panier, compte et commande | 15 | ✅ 15/15 |
 | Administration (admin) | 35 | ✅ 35/35 |
 | Rôle éditeur | 7 | ✅ 7/7 |
@@ -45,6 +45,11 @@ Légende : ✅ réussi · ❌ échec · ⚠ limite connue.
 | C9 | Sous-catégories des bijoux, fil d'Ariane | corrects | ✅ |
 | C10 | Fiche produit | 200, galerie, prix, stock | ✅ |
 | C11 | Clic sur la 2ᵉ miniature | photo 2 affichée | ✅ |
+| C12 | Menu « Nouveautés » (bureau) | page « Nouveautés », 23 pièces (ajoutées ces 30 derniers jours, conforme à la base), case cochée, étiquette « Nouveautés × » | ✅ |
+| C13 | Nouveautés + tri prix ↑ / + page 2 | filtre conservé dans le tri et la pagination | ✅ |
+| C14 | Nouveautés + promotion ; catégorie Bijoux + nouveautés | 4 pièces ; 2 sur 4 | ✅ |
+| C15 | Clic sur l'étiquette « Nouveautés × » | retour à « La boutique », 27 pièces | ✅ |
+| C16 | Menu mobile → Nouveautés (375 px) | page « Nouveautés », pas de défilement horizontal | ✅ |
 | C12 | Produit inexistant | page 404 personnalisée | ✅ |
 | C13 | Ajout au panier ×2 | compteur du panier = 2 | ✅ |
 | C14 | Tiroir de filtres mobile | filtre appliqué, tiroir fermé | ✅ |
@@ -207,6 +212,7 @@ Données remises à leur état d'origine après les tests (thème Forêt, bandea
 | Mot de passe éditeur resté affiché après création | Formulaire vidé après succès |
 | Accord « référence déjà utilisé » | Corrigé en « utilisée » |
 | Photo de téléphone de plus de 4 Mo refusée avant même d'être réduite | Limite de 20 Mo au choix du fichier, 4 Mo contrôlés après réduction (et côté serveur) |
+| « Nouveautés » affichait exactement la boutique (le tri par date est déjà l'ordre par défaut) | Vrai filtre « Nouveautés » (30 derniers jours), titre et étiquette dédiés (18/12) |
 | Aucun bouton de déconnexion dans l'admin (seulement sur /compte, inaccessible depuis l'en-tête pour un admin) | Bouton « Se déconnecter » ajouté dans la barre latérale (18/12) |
 | Mobile : bouton ✕ par-dessus l'étiquette « Principale » | Étiquette déplacée en bas de la vignette |
 

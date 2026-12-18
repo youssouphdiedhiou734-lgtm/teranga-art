@@ -66,6 +66,7 @@ _Dernière mise à jour : 15 déc. 2026_
 
 ## ⬜ À faire
 - Répétition chronométrée de la démonstration (EXAM_PREPARATION partie 2) et liste de contrôle de la veille (18/12)
+- (fait) Page « Nouveautés » corrigée (18/12) : elle affichait la boutique entière ; c'est maintenant un vrai filtre (produits ajoutés ces 30 derniers jours, combinable avec les autres filtres), testé bureau et mobile (TEST_REPORT C12–C16)
 - (fait) Bouton « Se déconnecter » dans la barre latérale de l'admin, bureau et mobile (18/12) : testé admin + client (TEST_REPORT D1–D3). Compte temporaire de test créé puis supprimé
 - (fait) Multilingue FR/EN : analysé le 18/12, **reporté après l'examen** à la demande (≈ 88 fichiers, ≈ 600 textes ; prévoir une branche + aperçu Vercel)
 - (fait) Photos dans « Nouveau produit » (15/12) : sélection multiple avec aperçus, réduction automatique (photo de 4,5 Mo → 750 Ko), contrôles format/poids côté navigateur et serveur ; testé en local, bureau et 375 px (TEST_REPORT P13–P20). Compte admin temporaire de test créé puis supprimé

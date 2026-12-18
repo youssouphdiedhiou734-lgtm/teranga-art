@@ -59,6 +59,8 @@ export type ProductQuery = {
   max?: number;
   sort?: "recent" | "price_asc" | "price_desc" | "name";
   promo?: boolean;
+  /** Date ISO : seuls les produits ajoutés depuis cette date. */
+  createdSince?: string;
   featured?: boolean;
   inStock?: boolean;
   page?: number;
@@ -83,6 +85,7 @@ export async function getProducts(query: ProductQuery = {}) {
   if (query.min != null) req = req.gte("price", query.min);
   if (query.max != null) req = req.lte("price", query.max);
   if (query.promo) req = req.not("compare_at_price", "is", null);
+  if (query.createdSince) req = req.gte("created_at", query.createdSince);
   if (query.featured) req = req.eq("is_featured", true);
   if (query.inStock) req = req.gt("stock", 0);
 
